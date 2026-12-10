@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+   <meta charset="UTF-8">
+   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+   <title>Git Commands: every command, charted</title>
+   <meta name="claude:search" content="A space-themed launch page for an interactive Git command reference. A starfield sky, a Git branch-and-merge graph drawn as a clickable constellation, planets for each command category sized by how many commands they hold, and a random command card. Launching the map plays a warp-speed jump. A Git cheat sheet landing page.">
+   <meta name="description" content="Every Git command, charted like a star map: a real-life story, a live example and a quiz for each of 186 commands.">
+   <meta name="theme-color" content="#070B1D">
+   <meta property="og:title" content="Git Commands: every command, charted">
+   <meta property="og:description" content="186 Git commands on 11 lines, each with a real-life story, a live terminal example and a quiz.">
+   <link rel="icon" href="Git-Commands/Logo/git-logo.png">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/unbounded@5/index.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/overpass@5/index.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/overpass-mono@5/index.css">
+   <link rel="stylesheet" href="Git-Commands/CSS/Index.css">
+</head>
+<body>
+   <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+   <div class="nebula" aria-hidden="true"><span></span><span></span><span></span></div>
+
+   <header class="nav">
+      <a class="nav-brand" href="./" aria-label="Git Commands home">
+         <img src="Git-Commands/Logo/git-logo.png" alt="" width="64" height="44">
+         <span>Git Commands</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+         <a href="Git-Commands/HTML/Git-Commands.html" data-warp>The map</a>
+         <a href="Git-Commands/HTML/Git-Commands.html#quiz" data-warp>Quiz</a>
+         <a href="https://github.com/TriLiCiT/Git-Commands">GitHub</a>
+         <a class="nav-home" href="https://kaleiasmith.com">KaleiaSmith.com</a>
+      </nav>
+   </header>
+
+   <main>
+      <section class="hero" aria-labelledby="heroTitle">
+         <h1 id="heroTitle" class="lockup">
+            <span class="lockup-git">Git</span>
+            <span class="lockup-cmd">commands</span>
+         </h1>
+         <p class="tagline">
+            All <strong data-stat="stops">186</strong> of them, charted across <strong data-stat="lines">11</strong> lines.
+            Every command comes with a real-life story, a live terminal example and a quiz to make it stick.
+         </p>
+         <div class="actions">
+            <a class="btn btn-launch" href="Git-Commands/HTML/Git-Commands.html" data-warp>
+               <span>Launch the map</span>
+            </a>
+            <a class="btn" href="Git-Commands/HTML/Git-Commands.html#quiz" data-warp>Take the quiz</a>
+            <a class="btn" href="Git-Commands/HTML/Git-Commands.html" id="surprise" data-warp>Surprise me</a>
+         </div>
+
+         <figure class="constellation">
+            <svg id="constellation" viewBox="0 0 710 400" role="group" aria-labelledby="constCaption"></svg>
+            <figcaption id="constCaption">
+               A day in Git, drawn as a constellation: start a repo, branch off, rebase, merge and ship.
+               <span class="hint-pointer">Hover a star to see what it does.</span><span class="hint-touch">Tap a star to open it.</span>
+            </figcaption>
+            <div class="star-tip" id="starTip" role="tooltip" hidden></div>
+         </figure>
+      </section>
+
+      <section class="band planets-band" aria-labelledby="planetsTitle">
+         <div class="band-head">
+            <h2 id="planetsTitle">Eleven lines to explore</h2>
+            <p>Each planet is a family of commands, sized by how many it holds. Start with the big orange one: that's where everyday Git lives.</p>
+         </div>
+         <ul class="planets" id="planets"></ul>
+      </section>
+
+      <section class="band signal-band" aria-labelledby="signalTitle">
+         <div class="band-head">
+            <h2 id="signalTitle">A random command to try</h2>
+            <p>A new one every visit. Roll again until something surprises you.</p>
+         </div>
+         <article class="signal" id="signal" aria-live="polite">
+            <div class="signal-main">
+               <p class="signal-line"><span class="signal-dot" aria-hidden="true"></span><span id="sigLine"></span></p>
+               <h3 class="signal-cmd" id="sigCmd"></h3>
+               <p class="signal-desc" id="sigDesc"></p>
+               <p class="signal-story" id="sigStory"></p>
+            </div>
+            <div class="signal-side">
+               <pre class="signal-term" id="sigTerm"></pre>
+               <div class="signal-actions">
+                  <button class="btn" type="button" id="sigRoll">Roll another</button>
+                  <a class="btn btn-solid" href="Git-Commands/HTML/Git-Commands.html" id="sigOpen" data-warp>Open in the map</a>
+               </div>
+            </div>
+         </article>
+      </section>
+   </main>
+
+   <footer class="footer">
+      <p>Built by TriLLiCiT. Descriptions follow the <a href="https://git-scm.com/docs/git">official Git reference</a>.</p>
+      <p class="footer-links">
+         <a href="https://kaleiasmith.com">KaleiaSmith.com</a>
+         <a href="https://github.com/TriLiCiT/Git-Commands">Source on GitHub</a>
+      </p>
+   </footer>
+
+   <div class="warp-flash" id="warpFlash" aria-hidden="true"></div>
+
+   <script src="Git-Commands/JS/Git-Commands-Data.js"></script>
+   <script src="Git-Commands/JS/Index.js"></script>
+</body>
+</html>

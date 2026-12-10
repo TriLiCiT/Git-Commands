@@ -2,727 +2,174 @@
 <html lang="en">
 <head>
    <meta charset="UTF-8">
-   <meta http-equiv="X-UA-Compatible" content="IE=edge">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Git-Commands</title>
+   <title>Git Commands: every command on one map</title>
+   <meta name="claude:search" content="An interactive transit map of every Git command, where each category is a colored line and each command is a stop. Open a stop for a real-life use case, an animated terminal example and a pro tip, then test yourself in a quiz. Dark night-map style with glowing hover effects, search, filters and learned-progress tracking. A Git cheat sheet and command reference.">
+   <meta property="og:title" content="Git Commands: every command on one map">
+   <meta name="description" content="An interactive transit map of every Git command, with real-life use cases, examples, pro tips and a quiz.">
+   <meta name="theme-color" content="#131A35">
+   <link rel="icon" href="../Logo/git-logo.png">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/overpass@5/index.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/overpass-mono@5/index.css">
    <link rel="stylesheet" href="../CSS/Git-Commands.css">
 </head>
-
-<header>
-   <div class="header-opacity">
-   <h2>Commands</h2>
-   </div>
-</header>
-<hr>
 <body>
-   <table class="first-list">
-      <tr>
-         <th colspan="2">Main Porcelain Commands</th>
-      </tr>
-      <tr id="head-color">
-         <th colspan="1" class="head-color" id="head-color">$&nbsp;git &nbsp;&lt;command&gt;</th>
-         <th class="head-color" id="head-color2">Description</th>
-      </tr>
-      <tr>
-         <td>add</td>
-         <td>Add file contents to the index</td>
-      </tr>
-      <tr>
-         <td>am</td>
-         <td>Apply a series of patches from a mailbox</td>
-      </tr>
-      <tr>
-         <td>archive</td>
-         <td>Create an archive of files from a named tree</td>
-      </tr>
-      <tr>
-         <td>bisect</td>
-         <td>Use binary search to find the commit that introduced a bug</td>
-      </tr>
-      <tr>
-         <td>branch</td>
-         <td>List, create, or delete branches</td>
-      </tr>
-      <tr>
-         <td>bundle</td>
-         <td>Move objects and refs by archive</td>
-      </tr>
-      <tr>
-         <td>checkout</td>
-         <td>Switch branches or restore working tree files</td>
-      </tr>
-      <tr>
-         <td>cherry-pick</td>
-         <td>Apply the changes introduced by some existing commits</td>
-      </tr>
-      <tr>
-         <td>citool</td>
-         <td>Graphical alternative to git-commit</td>
-      </tr>
-      <tr>
-         <td>clean</td>
-         <td>Remove untracked files from the working tree</td>
-      </tr>
-      <tr>
-         <td>clone</td>
-         <td>Clone a repository into a new directory</td>
-      </tr>
-      <tr>
-         <td>commit</td>
-         <td>Record changes to the repository</td>
-      </tr>
-      <tr>
-         <td>describe</td>
-         <td>Gives an object a human readable name based on an available ref</td>
-      </tr>
-      <tr>
-         <td>diff</td>
-         <td>Show changes between commits, commit and working tree, ect</td>
-      </tr>
-      <tr>
-         <td>fetch</td>
-         <td>Download objects and refs from another repository</td>
-      </tr>
-      <tr>
-         <td>format-patch</td>
-         <td>Prepare patches for email submission</td>
-      </tr>
-      <tr>
-         <td>gc</td>
-         <td>Cleanup unnecessary files and optimize the local repository</td>
-      </tr>
-      <tr>
-         <td>gitk</td>
-         <td>The Git repository browser</td>
-      </tr>
-      <tr>
-         <td>grep</td>
-         <td>Print lines matching a pattern</td>
-      </tr>
-      <tr>
-         <td>gui</td>
-         <td>A portable graphical interface to Git</td>
-      </tr>
-      <tr>
-         <td>init</td>
-         <td>Create an empty Git repository or reinitialize an existing one</td>
-      </tr>
-      <tr>
-         <td>log</td>
-         <td>Show commit logs</td>
-      </tr>
-      <tr>
-         <td>maintenance</td>
-         <td>Run tasks to optimize Git repository data</td>
-      </tr>
-      <tr>
-         <td>merge</td>
-         <td>Join two or more development histories together</td>
-      </tr>
-      <tr>
-         <td>mv</td>
-         <td>Move or rename a file, a directory, or a symlink</td>
-      </tr>
-      <tr>
-         <td>notes</td>
-         <td>Add or inspect object notes</td>
-      </tr>
-      <tr>
-         <td>pull</td>
-         <td>Fetch from and integrate with another repository or a local branch</td>
-      </tr>
-      <tr>
-         <td>push</td>
-         <td>Update remote refs along with associated objects</td>
-      </tr>
-      <tr>
-         <td>range-diff</td>
-         <td>Compare two commit ranges (e.g. two versions of a branch)</td>
-      </tr>
-      <tr>
-         <td>rebase</td>
-         <td>Reapply commits on top of another base tip</td>
-      </tr>
-      <tr>
-         <td>reset</td>
-         <td>Reset current HEAD to the specific state</td>
-      </tr>
-      <tr>
-         <td>restore</td>
-         <td>Restore working tree files</td>
-      </tr>
-      <tr>
-         <td>revert</td>
-         <td>Revert some exsisting commits</td>
-      </tr>
-      <tr>
-         <td>rm</td>
-         <td>Remove files from the working tree and from the index</td>
-      </tr>
-      <tr>
-         <td>scalar</td>
-         <td>A tool for managing large Git repositories</td>
-      </tr>
-      <tr>
-         <td>shortlog</td>
-         <td>Sumarize 'git log' outputs</td>
-      </tr> 
-      <tr>
-         <td>show</td>
-         <td>Show various types of objects</td>
-      </tr> 
-      <tr>
-         <td>sparse-checkout</td>
-         <td>Reduce your working tree to a subset of tracked files</td>
-      </tr> 
-      <tr>
-         <td>stash</td>
-         <td>Stash the changes in a dirty working directory away</td>
-      </tr> 
-      <tr>
-         <td>status</td>
-         <td>Show the working tree status</td>
-      </tr>
-      <tr>
-         <td>submodule</td>
-         <td>Initialize, update or inspect submodules</td>
-      </tr> 
-      <tr>
-         <td>switch</td>
-         <td>Switch working branches</td>
-      </tr> 
-      <tr>
-         <td>tag</td>
-         <td>Create, list, delete or verify a tag object signed with GPG</td>
-      </tr> 
-      <tr>
-         <td>worktree</td>
-         <td>Manage multiple working trees</td>
-      </tr>
-      <tr>
-         <th colspan="2">Ancillary Commands / Manipulations</th>
-      </tr>
-      <tr id="head-color">
-         <th colspan="1" class="head-color" id="head-color">$&nbsp;git &nbsp;&lt;command&gt;</th>
-         <th class="head-color" id="head-color2">Description</th>
-      </tr>
-      <tr>
-         <td>annotate</td>
-         <td>Annotate file lines with commit information</td>
-      </tr>
-      <tr>
-         <td>blame</td>
-         <td>Show what revision and author last modified each line of a file</td>
-      </tr>
-      <tr>
-         <td>bugreport</td>
-         <td>Collect information for user to file a bug report</td>
-      </tr>
-      <tr>
-         <td>count-objects</td>
-         <td>Count unpacked number of objects and their disk consumption</td>
-      </tr>
-      <tr>
-         <td>diagnose</td>
-         <td>Generate a zip archive of diagnostic information</td>
-      </tr>
-      <tr>
-         <td>difftool</td>
-         <td>Show changes using common diff tools</td>
-      </tr>
-      <tr>
-         <td>fsck</td>
-         <td>Verifies the connectivity of validity of the objects in the database</td>
-      </tr>
-      <tr>
-         <td>gitweb</td>
-         <td>Git web interface (web frontend to Git repositories)</td>
-      </tr>
-      <tr>
-         <td>help</td>
-         <td>Display help information about Git</td>
-      </tr>
-      <tr>
-         <td>instaweb</td>
-         <td>Instantly browse your working repository in gitweb</td>
-      </tr>
-      <tr>
-         <td>merge-tree</td>
-         <td>Perform merge without touching index or working tree</td>
-      </tr>
-      <tr>
-         <td>rerere</td>
-         <td>Reuse recorded resolution of conflicted merges</td>
-      </tr>
-      <tr>
-         <td>show-branch</td>
-         <td>Show branches and their commits</td>
-      </tr>
-      <tr>
-         <td>verify-commit</td>
-         <td>Check the GPG signature of commits</td>
-      </tr>
-      <tr>
-         <td>verify-tag</td>
-         <td>Check the GPG signature of tags</td>
-      </tr>
-      <tr>
-         <td>version</td>
-         <td>Display version information about Git</td>
-      </tr>
-      <tr>
-         <td>whatchanged</td>
-         <td>Show logs with difference each commit introduces</td>
-      </tr>
-      <tr>
-         <th colspan="2">Interacting with others</th>
-      </tr>
-      <tr id="head-color">
-         <th colspan="1" class="head-color" id="head-color">$&nbsp;git &nbsp;&lt;command&gt;</th>
-         <th class="head-color" id="head-color2">Description</th>
-      </tr>
-      <tr>
-         <td>archimport</td>
-         <td>Import a GNU Arch repository into Git</td>
-      </tr>
-      <tr>
-         <td>cvsexportcommit</td>
-         <td>Export a single commit to a CVS checkout</td>
-      </tr>
-      <tr>
-         <td>cvsimport</td>
-         <td>Salvage your data out of another SCM people love to hate</td>
-      </tr>
-      <tr>
-         <td>cvsserver</td>
-         <td>A CVS server emulator for Git</td>
-      </tr>
-      <tr>
-         <td>imap-send</td>
-         <td>Send a collection of patches from stdin to an IMAP folder</td>
-      </tr>
-      <tr>
-         <td>p4</td>
-         <td>Import from and submit to Perforce repositories</td>
-      </tr>
-      <tr>
-         <td>quiltimport</td>
-         <td>Applies a quilt patchset onto the current branch</td>
-      </tr>
-      <tr>
-         <td>request-pull</td>
-         <td>Generates a summary of pending changes</td>
-      </tr>
-      <tr>
-         <td>send-email</td>
-         <td>Send a collection of patches as emails</td>
-      </tr>
-      <tr>
-         <td>svn</td>
-         <td>Bidirectional operation between a Subversion repository and Git</td>
-      </tr>
-      <tr>
-         <th colspan="2">Low-level Commands / Manipulators</th>
-      </tr>
-      <tr id="head-color">
-         <th colspan="1" class="head-color" id="head-color">$&nbsp;git &nbsp;&lt;command&gt;</th>
-         <th class="head-color" id="head-color2">Description</th>
-      </tr>
-      <tr>
-         <td>apply</td>
-         <td>Apply a patch to files and/or to the index</td>
-      </tr>
-      <tr>
-         <td>checkout-index</td>
-         <td>Copy files from the index to the working tree</td>
-      </tr><tr>
-         <td>commit-graph</td>
-         <td>Write and verify Git commit-graph files</td>
-      </tr>
-      <tr>
-         <td>commit-tree</td>
-         <td>Create a new commit object</td>
-      </tr>
-      <tr>
-         <td>hash-object</td>
-         <td>Compute object ID and optionally creates a blob from a file</td>
-      </tr>
-      <tr>
-         <td>index-pack</td>
-         <td>Build a pack index file for an existing packed archive</td>
-      </tr>
-      <tr>
-         <td>merge-file</td>
-         <td>Run a three-way file merge</td>
-      </tr>
-      <tr>
-         <td>merge-index</td>
-         <td>Run a merge for files needing merging</td>
-      </tr>
-      <tr>
-         <td>mktag</td>
-         <td>Creates a tog object with extra validation</td>
-      </tr>
-      <tr>
-         <td>mktree</td>
-         <td>Build a tree-object from ls-tree formatted text</td>
-      </tr>
-      <tr>
-         <td>multi-pack-index</td>
-         <td>Write and verify multi-pack indexes</td>
-      </tr>
-      <tr>
-         <td>pack-objects</td>
-         <td>Create a packed archive of objects</td>
-      </tr>
-      <tr>
-         <td>prune-packed</td>
-         <td>Remove extra objects that are already in pack files</td>
-      </tr>
-      <tr>
-         <td>read-tree</td>
-         <td>Reads tree information into the index</td>
-      </tr>
-      <tr>
-         <td>symbolic-ref</td>
-         <td>Read, modify and delete symbolic refs</td>
-      </tr>
-      <tr>
-         <td>unpack-objects</td>
-         <td>Unpack objects from a packed archive</td>
-      </tr>
-      <tr>
-         <td>udate-index</td>
-         <td>Register file contents in the working tree to the index</td>
-      </tr>
-      <tr>
-         <td>update-ref</td>
-         <td>Update the object name stored in a ref safely</td>
-      </tr>
-      <tr>
-         <td>write-tree</td>
-         <td>Create a tree object from the current index</td>
-      </tr>
-      <tr>
-         <th colspan="2">Low-level Commands / Interrogators</th>
-      </tr>
-      <tr id="head-color">
-         <th colspan="1" class="head-color" id="head-color">$&nbsp;git &nbsp;&lt;command&gt;</th>
-         <th class="head-color" id="head-color2">Description</th>
-      </tr>
-      <tr>
-         <td>cat-file</td>
-         <td>Provide content or type and size information for repository objects</td>
-      </tr>
-      <tr>
-         <td>cherry</td>
-         <td>Find commits yet to be applied to upstream</td>
-      </tr>
-      <tr>
-         <td>diff-files</td>
-         <td>Compares files in the working tree and the index</td>
-      </tr>
-      <tr>
-         <td>diff-index</td>
-         <td>Compare a tree to the working tree or index</td>
-      </tr>
-      <tr>
-         <td>diff-tree</td>
-         <td>Compares the content and mode of blobs found via two tree objects</td>
-      </tr>
-      <tr>
-         <td>for-each-ref</td>
-         <td>Output information on each ref</td>
-      </tr>
-      <tr>
-         <td>for-each-repo</td>
-         <td>Run a Git command on a list of repositories</td>
-      </tr>
-      <tr>
-         <td>get-tar-commit-id</td>
-         <td>Extract commit ID from an archive created using git-archive</td>
-      </tr>
-      <tr>
-         <td>ls-files</td>
-         <td>Show information about files in the index and the working tree</td>
-      </tr>
-      <tr>
-         <td>ls-remote</td>
-         <td>List references in a remote repository</td>
-      </tr>
-      <tr>
-         <td>ls-tree</td>
-         <td>List the contents of a tree object</td>
-      </tr>
-      <tr>
-         <td>merge-base</td>
-         <td>Find as good common ancestor as a possible for a merge</td>
-      </tr>
-      <tr>
-         <td>name-rev</td>
-         <td>Find symbolic names for a given revs</td>
-      </tr>
-      <tr>
-         <td>pack-redundant</td>
-         <td>Find redundant pack files</td>
-      </tr>
-      <tr>
-         <td>rev-list</td>
-         <td>Lists commit objects in reverse chronological order</td>
-      </tr>
-      <tr>
-         <td>rev-parse</td>
-         <td>Pick out and message parameters</td>
-      </tr>
-      <tr>
-         <td>show-index</td>
-         <td>Show packed archive index</td>
-      </tr>
-      <tr>
-         <td>show-ref</td>
-         <td>List references in a local repository</td>
-      </tr>
-      <tr>
-         <td>unpack-file</td>
-         <td>Creates a temporary file with a blobl's contents</td>
-      </tr>
-      <tr>
-         <td>var</td>
-         <td>Show a Git logical variable</td>
-      </tr>
-      <tr>
-         <td>verify-pack</td>
-         <td>Validate packed Git archive files</td>
-      </tr>
-      <tr>
-         <th colspan="2">Low-level Commands / Syncing Repositories</th>
-      </tr>
-      <tr id="head-color">
-         <th colspan="1" class="head-color" id="head-color">$&nbsp;git &nbsp;&lt;command&gt;</th>
-         <th class="head-color" id="head-color2">Description</th>
-      </tr>
-      <tr>
-         <td>daemon</td>
-         <td>A really simple server for Git repositories</td>
-      </tr>
-      <tr>
-         <td>fetch-pack</td>
-         <td>Receive missing objects from another repository</td>
-      </tr>
-      <tr>
-         <td>http-backend</td>
-         <td>Server side implementation of Git over HTTP</td>
-      </tr>
-      <tr>
-         <td>send-pack</td>
-         <td>Push objects over Git protocol to another repository</td>
-      </tr>
-      <tr>
-         <td>update-server-info</td>
-         <td>Update auxiliary info file to help dumb servers</td>
-      </tr>
-      <tr>
-         <th colspan="2">Low-level Commands / Internal Helpers</th>
-      </tr>
-      <tr id="head-color">
-         <th colspan="1" class="head-color" id="head-color">$&nbsp;git &nbsp;&lt;command&gt;</th>
-         <th class="head-color" id="head-color2">Description</th>
-      </tr>
-      <tr>
-         <td>check-attr</td>
-         <td>Display gitattributes information</td>
-      </tr>
-      <tr>
-         <td>check-ignore</td>
-         <td>Debug gitignore / exclude files</td>
-      </tr>
-      <tr>
-         <td>check-mailmap</td>
-         <td>Show canonical names and email addresses of contacts</td>
-      </tr>
-      <tr>
-         <td>check-ref-format</td>
-         <td>Ensures that a reference name is well formed</td>
-      </tr>
-      <tr>
-         <td>column</td>
-         <td>Display data in columns</td>
-      </tr>
-      <tr>
-         <td>credential</td>
-         <td>Retrieve and store user credentials</td>
-      </tr>
-      <tr>
-         <td>credential-cache</td>
-         <td>Helper to temporarily store passwords in memory</td>
-      </tr>
-      <tr>
-         <td>credential-store</td>
-         <td>Helper to store credentials on disk</td>
-      </tr>
-      <tr>
-         <td>fmt-merge-msg</td>
-         <td>Produce a merge commit message</td>
-      </tr>
-      <tr>
-         <td>hook</td>
-         <td>Run git hooks</td>
-      </tr>
-      <tr>
-         <td>interpret-trailers</td>
-         <td>Add or parse structured information in commit messages</td>
-      </tr>
-      <tr>
-         <td>mailinfo</td>
-         <td>Extracts patch and authorship from a single e-mail message</td>
-      </tr>
-      <tr>
-         <td>mailsplit</td>
-         <td>Simple UNIX mbox splitter program</td>
-      </tr>
-      <tr>
-         <td>merge-one-file</td>
-         <td>The standard helper program to use with git-merge-index</td>
-      </tr>
-      <tr>
-         <td>patch-id</td>
-         <td>Compute unique ID for a patch</td>
-      </tr>
-      <tr>
-         <td>sh-i18n</td>
-         <td>Git's i18n setup code for shell scripts</td>
-      </tr>
-      <tr>
-         <td>sh-setup</td>
-         <td>Common Git shell script setup code</td>
-      </tr>
-      <tr>
-         <td>stripspace</td>
-         <td>Remove unnecessary whitespace</td>
-      </tr>
-      <tr>
-         <th colspan="2">User-facing repository, command and file interfaces</th>
-      </tr>
-      <tr id="head-color">
-         <th colspan="1" class="head-color" id="head-color">$&nbsp;git &nbsp;&lt;command&gt;</th>
-         <th class="head-color" id="head-color2">Description</th>
-      </tr>
-      <tr>
-         <td>attributes</td>
-         <td>Defining attributes per path</td>
-      </tr>
-      <tr>
-         <td>cli</td>
-         <td>Git command-line interface and conventions</td>
-      </tr>
-      <tr>
-         <td>hooks</td>
-         <td>Hooks used by Git</td>
-      </tr>
-      <tr>
-         <td>ignore</td>
-         <td>Specifies intentionally untracked files to ignore</td>
-      </tr>
-      <tr>
-         <td>mailmap</td>
-         <td>Map author/committers names and/or E-Mail addresses</td>
-      </tr>
-      <tr>
-         <td>modules</td>
-         <td>Defining submodule properties</td>
-      </tr>
-      <tr>
-         <td>repository-layout</td>
-         <td>Git Repository Layout</td>
-      </tr>
-      <tr>
-         <td>revisions</td>
-         <td>Specifying revisions and ranges for Git</td>
-      </tr>
-      <tr>
-         <th colspan="2">Developer-facing file formats, protocols and other interfaces</th>
-      </tr>
-      <tr id="head-color">
-         <th colspan="1" class="head-color" id="head-color">$&nbsp;git &nbsp;&lt;command&gt;</th>
-         <th class="head-color" id="head-color2">Description</th>
-      </tr>
-      <tr>
-         <td>format-bundle</td>
-         <td>The bundle file format</td>
-      </tr>
-      <tr>
-         <td>format-chunk</td>
-         <td>Chunk-based file formats</td>
-      </tr>
-      <tr>
-         <td>format-commit-graph</td>
-         <td>Git commit graph format</td>
-      </tr>
-      <tr>
-         <td>format-index</td>
-         <td>Git index format</td>
-      </tr>
-      <tr>
-         <td>format-pack</td>
-         <td>Git pack format</td>
-      </tr>
-      <tr>
-         <td>format-signature</td>
-         <td>Git cryptographic signature formats</td>
-      </tr>
-      <tr>
-         <td>protocol-capabilities</td>
-         <td>Protocol v0 and v1 capabilities</td>
-      </tr>
-      <tr>
-         <td>protocol-common</td>
-         <td>Things common to various protocols</td>
-      </tr>
-      <tr>
-         <td>protocol-http</td>
-         <td>Git HTTP-based protocols</td>
-      </tr>
-      <tr>
-         <td>protocol-pack</td>
-         <td>How packs are transferred over-the-wire</td>
-      </tr>
-      <tr>
-         <td>protocol-v2</td>
-         <td>Git Wire Protocol, Version 2</td>
-      </tr>
-      <tr>
-         <th colspan="2">External Commands</th>
-      </tr>
-      <tr id="head-color">
-         <th colspan="1" class="head-color" id="head-color">$&nbsp;git &nbsp;&lt;command&gt;</th>
-      </tr>
-      <tr>
-         <td>askpass</td>
-      </tr>
-      <tr>
-         <td>askyesno</td>
-      </tr>
-      <tr>
-         <td>credential-helper-selector</td>
-      </tr>
-      <tr>
-         <td>credential-manager-core</td>
-      </tr>
-      <tr>
-         <td>flow</td>
-      </tr>
-      <tr>
-         <td>flow</td>
-      </tr>
-      <tr>
-         <td>lfs</td>
-      </tr>
-      <tr>
-         <td>update-git-for-windows</td>
-         <td>Updates Git to the latest version</td>
-      </tr>
-   </table>
-   
+   <a class="skip-link" href="#lines">Skip to the commands</a>
+
+   <header class="hero">
+      <div class="hero-bar">
+         <a class="brand-link" href="../../index.html" aria-label="Back to the Git Commands home page">
+            <img class="brand" src="../Logo/git-logo.png" alt="" width="96" height="66">
+         </a>
+         <nav class="hero-links" aria-label="Site">
+            <a class="repo-link" href="../../index.html">Home</a>
+            <a class="repo-link" href="https://kaleiasmith.com">KaleiaSmith.com</a>
+            <a class="repo-link" href="https://github.com/TriLiCiT/Git-Commands">Source on GitHub</a>
+         </nav>
+      </div>
+
+      <div class="hero-copy">
+         <h1>Every Git command, on one map.</h1>
+         <p class="lede">
+            <strong id="statStops">186</strong> commands on <strong id="statLines">11</strong> lines.
+            Big stations are the ones you'll use every day. Open any stop for a real-life story,
+            then take the quiz to make it stick.
+         </p>
+         <div class="hero-actions">
+            <button class="btn btn-primary" id="quizBtn" type="button">Quiz me</button>
+            <button class="btn" id="surpriseBtn" type="button">Surprise me</button>
+            <div class="progress" aria-live="polite">
+               <div class="progress-track" id="progressTrack" aria-hidden="true"></div>
+               <span class="progress-label"><strong id="learnedCount">0</strong> of <span id="totalCount">186</span> learned</span>
+            </div>
+         </div>
+      </div>
+
+      <figure class="map">
+         <div class="map-scroll">
+            <svg id="map" viewBox="0 0 1200 440" role="img" aria-labelledby="mapTitle">
+               <title id="mapTitle">Transit map of Git command categories. Each line is a category and each dot is a command.</title>
+            </svg>
+         </div>
+         <figcaption class="legend">
+            <span class="legend-item"><span class="mark mark-everyday" aria-hidden="true"></span>Everyday</span>
+            <span class="legend-item"><span class="mark mark-handy" aria-hidden="true"></span>Handy</span>
+            <span class="legend-item"><span class="mark mark-deep" aria-hidden="true"></span>Under the hood</span>
+            <span class="legend-hint hint-pointer">Hover a line to trace it. Click any dot to open that stop.</span>
+            <span class="legend-hint hint-touch">Swipe the map sideways to see every line. Tap any dot to open that stop.</span>
+         </figcaption>
+         <div class="map-tip" id="mapTip" role="tooltip" hidden></div>
+      </figure>
+   </header>
+
+   <div class="toolbar" id="toolbar">
+      <div class="toolbar-inner">
+         <label class="search">
+            <span class="visually-hidden">Search commands</span>
+            <svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+            <input id="search" type="search" placeholder="Search commands, like undo or rename" autocomplete="off" spellcheck="false">
+            <kbd class="search-key" aria-hidden="true">/</kbd>
+         </label>
+         <div class="levels" role="radiogroup" aria-label="Filter by how often you'll use it">
+            <button type="button" role="radio" aria-checked="true" data-level="all">All</button>
+            <button type="button" role="radio" aria-checked="false" data-level="everyday">Everyday</button>
+            <button type="button" role="radio" aria-checked="false" data-level="handy">Handy</button>
+            <button type="button" role="radio" aria-checked="false" data-level="deep">Under the hood</button>
+         </div>
+         <nav class="chips" id="chips" aria-label="Jump to a line"></nav>
+      </div>
+   </div>
+
+   <main id="lines" tabindex="-1"></main>
+
+   <p class="empty" id="empty" hidden>
+      No stops match <strong id="emptyQuery"></strong>. Try a shorter word, or
+      <button type="button" class="link-btn" id="clearFilters">clear the filters</button>.
+   </p>
+
+   <footer class="site-footer">
+      <p>Built by TriLLiCiT. Command descriptions follow the <a href="https://git-scm.com/docs/git">official Git reference</a>.</p>
+      <p class="footer-keys">Keys: <kbd>/</kbd> search, <kbd>←</kbd> <kbd>→</kbd> previous and next stop, <kbd>Esc</kbd> close.</p>
+   </footer>
+
+   <!-- Stop details -->
+   <dialog class="drawer" id="drawer" aria-labelledby="dName">
+      <div class="drawer-band">
+         <span class="roundel" id="dRoundel"></span>
+         <span class="drawer-line" id="dLine"></span>
+         <span class="drawer-pos" id="dPos"></span>
+         <button class="icon-btn" id="dClose" type="button" aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+         </button>
+      </div>
+      <div class="drawer-body">
+         <p class="level-badge" id="dLevel"></p>
+         <h2 class="cmd" id="dName"></h2>
+         <p class="cmd-desc" id="dDesc"></p>
+
+         <section class="story">
+            <h3>Real life</h3>
+            <p id="dStory"></p>
+         </section>
+
+         <div class="term">
+            <div class="term-bar">
+               <span>Try it</span>
+               <button class="term-copy" id="dCopy" type="button">Copy</button>
+            </div>
+            <pre class="term-body" id="dExample"></pre>
+         </div>
+
+         <p class="tip"><strong>Pro tip</strong> <span id="dTip"></span></p>
+      </div>
+      <div class="drawer-foot">
+         <button class="btn learn-btn" id="dLearn" type="button" aria-pressed="false">Mark as learned</button>
+         <a class="btn btn-ghost" id="dDocs" href="#" target="_blank" rel="noopener"><span class="wide-only">Official&nbsp;</span>docs</a>
+         <div class="drawer-nav">
+            <button class="btn btn-ghost btn-square" id="dPrev" type="button" aria-label="Previous stop" title="Previous stop (←)">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+            </button>
+            <button class="btn btn-ghost btn-square" id="dNext" type="button" aria-label="Next stop" title="Next stop (→)">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
+            </button>
+         </div>
+      </div>
+   </dialog>
+
+   <!-- Quiz -->
+   <dialog class="quiz" id="quiz" aria-labelledby="qTitle">
+      <div class="quiz-head">
+         <h2 id="qTitle">Which command fits?</h2>
+         <p class="quiz-score" aria-live="polite"><span id="qStreak">Streak 0</span><span id="qBest">Best 0</span></p>
+         <button class="icon-btn" id="qClose" type="button" aria-label="Close quiz">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+         </button>
+      </div>
+      <label class="quiz-scope">
+         <span>Questions from</span>
+         <select id="qScope">
+            <option value="everyday">Everyday commands</option>
+            <option value="handy">Everyday and handy</option>
+            <option value="all">Every command</option>
+         </select>
+      </label>
+      <p class="quiz-story" id="qStory"></p>
+      <div class="quiz-options" id="qOptions"></div>
+      <div class="quiz-result" id="qResult" aria-live="polite" hidden>
+         <p class="quiz-verdict" id="qVerdict"></p>
+         <pre class="term-body quiz-example" id="qExample"></pre>
+         <div class="quiz-actions">
+            <button class="btn" id="qOpen" type="button">Open this stop</button>
+            <button class="btn btn-primary" id="qNext" type="button">Next question</button>
+         </div>
+      </div>
+   </dialog>
+
+   <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+   <noscript><p class="noscript">This map needs JavaScript to draw the commands.</p></noscript>
+
+   <script src="../JS/Git-Commands-Data.js"></script>
    <script src="../JS/Git-Commands.js"></script>
 </body>
 </html>
