@@ -1,0 +1,362 @@
+/* ==========================================================================
+   Git Commands: shared rainforest theme (used by the home page and the tree)
+   A dark, rain-soaked forest at dusk where vibrant leaf and flower colours glow.
+   ========================================================================== */
+
+:root {
+   /* forest */
+   --forest:   #0C1E19;   /* page */
+   --canopy:   #12291F;   /* raised surfaces */
+   --moss:     #193629;   /* hover surfaces */
+   --bark:     #2C4A3C;   /* borders */
+   --deep:     #081512;   /* terminal */
+   --mist:     #EAF5EE;   /* primary text */
+   --sage:     #A9C8B8;   /* secondary text */
+   --lichen:   #7FA292;   /* tertiary text */
+   --rain:     #BFE3F2;
+
+   /* blooms */
+   --sun:      #FFC93C;
+   --marigold: #FF8C42;
+   --poppy:    #FF5D73;
+   --orchid:   #F15BB5;
+   --lavender: #B388EB;
+   --sky:      #4CC9F0;
+   --lagoon:   #2EC4B6;
+   --fern:     #3DDC97;
+   --lime:     #B5E853;
+
+   --display: 'Fraunces Variable', 'Fraunces', Georgia, serif;
+   --font:    'Figtree Variable', 'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;
+   --mono:    'Overpass Mono Variable', 'Overpass Mono', ui-monospace, Consolas, monospace;
+
+   --wrap: 1240px;
+   --gutter: clamp(18px, 4vw, 40px);
+   --ease-out: cubic-bezier(.2, .8, .2, 1);
+
+   color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+body {
+   margin: 0;
+   min-height: 100vh;
+   background:
+      radial-gradient(ellipse 70% 50% at 15% -5%, rgba(76, 201, 240, .16), transparent 70%),
+      radial-gradient(ellipse 60% 45% at 92% 8%, rgba(61, 220, 151, .13), transparent 70%),
+      radial-gradient(ellipse 80% 60% at 50% 110%, rgba(46, 196, 182, .12), transparent 70%),
+      linear-gradient(180deg, #10302A 0%, var(--forest) 38%, #09180F 100%);
+   background-attachment: fixed;
+   color: var(--mist);
+   font-family: var(--font);
+   font-size: 17px;
+   line-height: 1.55;
+   overflow-x: clip;
+   -webkit-font-smoothing: antialiased;
+}
+
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 2.5px solid var(--mist); outline-offset: 3px; border-radius: 6px; }
+
+kbd {
+   font-family: var(--mono);
+   font-size: .82em;
+   padding: .1em .45em;
+   border: 1px solid var(--bark);
+   border-bottom-width: 2px;
+   border-radius: 6px;
+   background: var(--canopy);
+}
+
+.visually-hidden {
+   position: absolute !important;
+   width: 1px; height: 1px;
+   overflow: hidden;
+   clip: rect(0 0 0 0);
+   white-space: nowrap;
+}
+.skip-link {
+   position: absolute;
+   left: 12px; top: -60px;
+   z-index: 60;
+   padding: 10px 16px;
+   border-radius: 10px;
+   background: var(--mist);
+   color: var(--forest);
+   font-weight: 700;
+   text-decoration: none;
+}
+.skip-link:focus { top: 12px; }
+
+/* ---------- Rain, fog and the odd flash of lightning ---------- */
+
+.rain {
+   position: fixed;
+   inset: 0;
+   z-index: -1;
+   width: 100vw;
+   height: 100vh;
+   pointer-events: none;
+}
+.fog {
+   position: fixed;
+   inset: 0;
+   z-index: -2;
+   overflow: hidden;
+   pointer-events: none;
+}
+.fog span {
+   position: absolute;
+   left: -30%;
+   width: 160%;
+   height: 34vh;
+   border-radius: 50%;
+   background: radial-gradient(closest-side, rgba(191, 227, 242, .07), transparent);
+   filter: blur(30px);
+   animation: fog-drift 70s ease-in-out infinite alternate;
+}
+.fog span:nth-child(1) { top: 18%; }
+.fog span:nth-child(2) { top: 55%; animation-duration: 95s; animation-direction: alternate-reverse; opacity: .8; }
+.fog span:nth-child(3) { top: 80%; animation-duration: 120s; opacity: .6; }
+@keyframes fog-drift { to { transform: translateX(18%); } }
+
+.lightning {
+   position: fixed;
+   inset: 0;
+   z-index: -1;
+   background: radial-gradient(ellipse 90% 70% at 70% 0%, rgba(214, 240, 255, .22), transparent 70%);
+   opacity: 0;
+   pointer-events: none;
+}
+.lightning.is-on { animation: lightning 1.1s ease-out; }
+@keyframes lightning {
+   0% { opacity: 0; }
+   8% { opacity: .9; }
+   18% { opacity: .2; }
+   26% { opacity: .65; }
+   100% { opacity: 0; }
+}
+
+/* ripple transition between pages */
+.ripple-veil {
+   position: fixed;
+   inset: 0;
+   z-index: 80;
+   pointer-events: none;
+   background:
+      radial-gradient(circle at var(--x) var(--y), transparent 0 2%, rgba(191, 227, 242, .35) 2.4%, transparent 3%),
+      var(--forest);
+   clip-path: circle(0 at var(--x) var(--y));
+   transition: clip-path .62s cubic-bezier(.6, 0, .4, 1);
+}
+.ripple-veil.is-go { clip-path: circle(150% at var(--x) var(--y)); }
+.ripple-ring {
+   position: fixed;
+   z-index: 81;
+   left: var(--x); top: var(--y);
+   width: 20px; height: 20px;
+   margin: -10px 0 0 -10px;
+   border: 2px solid var(--c, var(--rain));
+   border-radius: 50%;
+   pointer-events: none;
+   animation: ring-out .7s ease-out forwards;
+}
+.ripple-ring + .ripple-ring { animation-delay: .12s; opacity: 0; }
+@keyframes ring-out {
+   0% { opacity: 1; transform: scale(1); }
+   100% { opacity: 0; transform: scale(14); }
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+   position: relative;
+   display: inline-flex;
+   align-items: center;
+   justify-content: center;
+   gap: 8px;
+   min-height: 46px;
+   padding: 1px 20px 0;
+   border: 1.5px solid var(--bark);
+   border-radius: 14px;
+   background: rgba(18, 41, 31, .7);
+   -webkit-backdrop-filter: blur(6px);
+   backdrop-filter: blur(6px);
+   font-size: 15.5px;
+   font-weight: 700;
+   text-decoration: none;
+   white-space: nowrap;
+   transition: border-color .2s, background-color .2s, box-shadow .25s, transform .2s var(--ease-out);
+}
+.btn:hover { border-color: var(--sage); background: var(--moss); transform: translateY(-1px); }
+.btn:active { transform: translateY(1px); }
+
+.btn-primary {
+   border-color: var(--sun);
+   background: var(--sun);
+   color: var(--forest);
+   font-weight: 800;
+   box-shadow: 0 0 26px rgba(255, 201, 60, .3);
+}
+.btn-primary:hover { border-color: #FFD966; background: #FFD966; box-shadow: 0 0 36px rgba(255, 201, 60, .5); }
+
+.btn-ghost { background: transparent; }
+
+.btn-square { width: 46px; padding: 0; }
+.btn-square svg,
+.icon-btn svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+
+.icon-btn {
+   display: grid;
+   place-items: center;
+   width: 40px; height: 40px;
+   padding: 0;
+   border: 0;
+   border-radius: 10px;
+   background: transparent;
+}
+.icon-btn:hover { background: rgba(255, 255, 255, .12); }
+
+/* leaf-shaped badge for branch codes */
+.leaf-badge {
+   display: inline-grid;
+   place-items: center;
+   flex: none;
+   width: 30px; height: 30px;
+   padding-top: 1px;
+   border-radius: 2px 70% 2px 70%;
+   background: var(--c, var(--fern));
+   color: var(--forest);
+   font-size: 10.5px;
+   font-weight: 900;
+   letter-spacing: .02em;
+}
+
+/* level markers: seed (everyday), leaf (handy), bud (under the hood) */
+.mark {
+   position: relative;
+   display: inline-block;
+   flex: none;
+   transition: transform .3s var(--ease-out), box-shadow .3s, background-color .3s;
+}
+.mark-everyday {
+   width: 22px; height: 22px;
+   border-radius: 50%;
+   background: radial-gradient(circle at 35% 35%, #fff 0 18%, var(--c, var(--sun)) 20%);
+   box-shadow: 0 0 0 3px #5B3A1E, 0 0 0 5px var(--c, var(--sun));
+}
+.mark-handy {
+   width: 22px; height: 13px;
+   margin: 4px 0;
+   border-radius: 2px 100% 2px 100%;
+   background: var(--c, var(--fern));
+   transform: rotate(-24deg);
+}
+.mark-deep {
+   width: 10px; height: 10px;
+   margin: 6px;
+   border-radius: 50%;
+   background: var(--c, var(--sage));
+   box-shadow: 0 0 0 3px color-mix(in oklab, var(--c, var(--sage)) 30%, transparent);
+}
+
+/* ---------- The tree drawing (shared by the home page and the tree page) ---------- */
+
+.t-ring { fill: none; stroke: rgba(169, 200, 184, .14); stroke-width: 1.5; stroke-dasharray: 3 10; }
+.t-limb-path { fill: none; stroke-linecap: round; transition: filter .3s; }
+.t-limb-leaf { fill: var(--c); opacity: .8; }
+.t-knot { fill: var(--c); stroke: var(--forest); stroke-width: 3; }
+.t-twig {
+   fill: none;
+   stroke: var(--c);
+   stroke-width: 1.3;
+   stroke-linecap: round;
+   opacity: .42;
+   transition: opacity .3s, stroke-width .2s;
+}
+.t-twig.is-handy { stroke-width: 1.9; opacity: .6; }
+.t-petal { stroke: rgba(110, 60, 10, .35); stroke-width: 1; }
+.t-disc-face { stroke: #24150A; stroke-width: 5; }
+.t-disc-ring { fill: none; stroke: rgba(255, 201, 60, .09); stroke-width: 1.5; }
+
+.t-node { cursor: pointer; transition: opacity .3s; }
+.t-hit { fill: transparent; }
+.t-shape { transition: filter .25s, stroke .25s, stroke-width .25s; }
+.t-everyday .t-shape { fill: var(--c); stroke: #24150A; stroke-width: 3.5; }
+.t-shine { fill: rgba(255, 255, 255, .7); pointer-events: none; }
+.t-handy .t-shape { fill: var(--c); stroke: rgba(12, 30, 25, .6); stroke-width: 1; }
+.t-deep .t-shape { fill: var(--c); stroke: var(--forest); stroke-width: 2; }
+
+.t-label {
+   fill: var(--sage);
+   font-family: var(--mono);
+   font-size: 13.5px;
+   font-weight: 600;
+   paint-order: stroke;
+   stroke: rgba(10, 26, 21, .9);
+   stroke-width: 4px;
+   stroke-linejoin: round;
+   transition: fill .2s, opacity .35s;
+}
+.t-handy .t-label { font-size: 15px; fill: var(--mist); }
+.t-seed-label { font-size: 15.5px; font-weight: 700; fill: #FFF2D2; stroke: rgba(36, 21, 10, .92); }
+.t-spine {
+   fill: var(--c);
+   font-family: var(--display);
+   font-size: 24px;
+   font-weight: 750;
+   font-variation-settings: "SOFT" 100;
+   paint-order: stroke;
+   stroke: rgba(10, 26, 21, .92);
+   stroke-width: 7px;
+   stroke-linejoin: round;
+   cursor: pointer;
+   transition: opacity .3s;
+}
+
+/* level of detail: small labels appear as you zoom in */
+#tree[data-lod="far"] .t-handy .t-label,
+#tree[data-lod="far"] .t-deep .t-label,
+#tree[data-lod="mid"] .t-deep .t-label { opacity: 0; }
+#tree .t-node.is-in-focus .t-label,
+#tree .t-node:hover .t-label { opacity: 1; }
+
+/* hover: the sap runs from the heart out to the leaf */
+.t-node:hover .t-shape, .t-node.is-hot .t-shape { stroke: #fff; stroke-width: 2.5; filter: drop-shadow(0 0 7px var(--c)); }
+.t-node:hover .t-label, .t-node.is-hot .t-label { fill: #fff; }
+.t-twig.is-lit {
+   opacity: 1;
+   stroke-width: 3;
+   stroke-dasharray: 9 7;
+   filter: drop-shadow(0 0 5px var(--c));
+   animation: sap .5s linear infinite;
+}
+@keyframes sap { to { stroke-dashoffset: -16; } }
+.t-limb.is-lit .t-limb-path { filter: drop-shadow(0 0 9px var(--c)); }
+
+/* focus on one branch */
+#tree.has-focus .t-node:not(.is-in-focus) { opacity: .18; }
+#tree.has-focus .t-twig:not(.is-in-focus) { opacity: .07; }
+#tree.has-focus .t-limb:not(.is-lit) { opacity: .3; }
+#tree.has-focus .t-spine:not(.is-in-focus) { opacity: .25; }
+
+/* search and filters */
+.t-node.is-out { opacity: .12; }
+.t-twig.is-out { opacity: .05; }
+.t-node.is-match .t-shape { stroke: #fff; stroke-width: 3; filter: drop-shadow(0 0 10px var(--c)); }
+#tree .t-node.is-match .t-label { opacity: 1; fill: #fff; }
+
+.t-node.is-learned .t-shape { stroke: #fff; stroke-width: 2; }
+.t-node.is-current .t-shape { stroke: #fff; stroke-width: 3.5; filter: drop-shadow(0 0 10px var(--c)); }
+
+@media (prefers-reduced-motion: reduce) {
+   html { scroll-behavior: auto; }
+   *, *::before, *::after {
+      animation: none !important;
+      transition: none !important;
+   }
+}

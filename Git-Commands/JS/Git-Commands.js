@@ -1,14 +1,15 @@
 /*
- * Git Commands: the transit map
- * Renders the map, the lines of stops, the stop drawer and the quiz
- * from the data in Git-Commands-Data.js.
+ * Git Commands: the tree page
+ * Grows the tree, wires up zoom, search, the branch list, the command drawer,
+ * the quiz and learned progress. Data comes from Git-Commands-Data.js,
+ * the drawing from Tree.js and the weather from Rain.js.
  */
 (() => {
    'use strict';
 
    const LINES = window.GIT_LINES || [];
    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-   const LEVEL_LABEL = { everyday: 'Everyday', handy: 'Handy', deep: 'Under the hood' };
+   const LEVEL_LABEL = { everyday: 'Everyday seed', handy: 'Handy leaf', deep: 'Under-the-hood bud' };
 
    const $ = (sel, root = document) => root.querySelector(sel);
    const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -23,7 +24,7 @@
    };
    const pick = (arr) => arr[Math.floor(Math.random() * arr.length)];
 
-   /* ---------- Storage (wrapped: it can be unavailable) ---------- */
+   /* ---------- Storage (same keys as before, so progress carries over) ---------- */
    const store = {
       get(key, fallback) {
          try {
@@ -54,65 +55,226 @@
    });
    const byId = new Map(STOPS.map((s) => [s.id, s]));
    const learned = new Set(store.get('learned', []).filter((id) => byId.has(id)));
-
    const prefixHTML = (s) => (s.prefix ? `<span class="pre">${esc(s.prefix)}</span>` : '');
 
-   /* ---------- Stats ---------- */
-   $('#statStops').textContent = STOPS.length;
+   $('#statEveryday').textContent = STOPS.filter((s) => s.level === 'everyday').length;
    $('#statLines').textContent = LINES.length;
    $('#totalCount').textContent = STOPS.length;
 
+   if (window.GitRain) window.GitRain.start();
+
    /* ======================================================================
-      The lines of stops
+      The tree
       ====================================================================== */
-   const main = $('#lines');
+   const stage = $('#stage');
+   const svg = $('#tree');
+   const tip = $('#treeTip');
+   const hint = $('#stageHint');
+   const tree = window.GitTree.build(svg, { stops: STOPS, lines: LINES, labels: true });
+   const G = tree.geometry;
+
+   let hintTimer = 0;
+   const zoom = window.GitTree.zoomable(svg, {
+      minScale: 0.18,
+      maxScale: 3.4,
+      onChange: (s) => { svg.dataset.lod = s < 0.6 ? 'far' : s < 0.9 ? 'mid' : 'near'; },
+      onWheelHint: () => {
+         hint.classList.add('is-loud');
+         clearTimeout(hintTimer);
+         hintTimer = setTimeout(() => hint.classList.remove('is-loud'), 1400);
+      },
+   });
+
+   stage.addEventListener('pointerdown', () => hint.classList.add('is-gone'), { once: true });
+
+   const heartView = (animate) => {
+      const small = stage.clientWidth < 700;
+      zoom.fitCircle(0, 0, small ? 330 : 560, animate);
+   };
+   const wholeView = (animate) => zoom.fitCircle(0, 0, tree.extent, animate);
+   heartView(false);
+
+   function branchBox(code) {
+      const b = tree.branches.get(code);
+      const xs = [], ys = [];
+      for (let i = 0; i <= 12; i++) {
+         const a = b.start + ((b.end - b.start) * i) / 12;
+         [G.R1 - 30, tree.extent - 40].forEach((r) => { xs.push(r * Math.cos(a)); ys.push(r * Math.sin(a)); });
+      }
+      const pad = 40;
+      return [Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad];
+   }
+   function zoomToBranch(code, scrollIntoView) {
+      if (!tree.branches.has(code)) return;
+      if (scrollIntoView) stage.parentElement.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      const box = branchBox(code);
+      zoom.fitBox(box[0], box[1], box[2], box[3], true);
+      focusBranch(code);
+      chips.forEach((c) => c.setAttribute('aria-pressed', String(c.dataset.code === code)));
+   }
+
+   $('#zoomIn').addEventListener('click', () => zoom.zoomBy(1.5));
+   $('#zoomOut').addEventListener('click', () => zoom.zoomBy(1 / 1.5));
+   $('#zoomHeart').addEventListener('click', () => { focusBranch(null); heartView(true); });
+   $('#zoomFit').addEventListener('click', () => { focusBranch(null); wholeView(true); });
+
+   // lighting up: the sap runs from the heart out to the hovered leaf
+   let litId = null;
+   function lightNode(id) {
+      if (litId === id) return;
+      if (litId) {
+         const prev = tree.nodes.get(litId);
+         prev.g.classList.remove('is-hot');
+         if (prev.twig) prev.twig.classList.remove('is-lit');
+         if (prev.limb && !svg.classList.contains('has-focus')) prev.limb.classList.remove('is-lit');
+      }
+      litId = id;
+      if (!id) return;
+      const n = tree.nodes.get(id);
+      n.g.classList.add('is-hot');
+      if (n.twig) n.twig.classList.add('is-lit');
+      if (n.limb) n.limb.classList.add('is-lit');
+   }
+   let focusCode = null;
+   function focusBranch(code) {
+      focusCode = code;
+      svg.classList.toggle('has-focus', Boolean(code));
+      tree.nodes.forEach((n) => n.g.classList.toggle('is-in-focus', n.code === code));
+      tree.branches.forEach((b) => {
+         b.limb.classList.toggle('is-lit', b.code === code);
+         b.twigs.forEach((t) => t.classList.toggle('is-in-focus', b.code === code));
+      });
+      svg.querySelectorAll('.t-spine').forEach((t) => t.classList.toggle('is-in-focus', t.dataset.code === code));
+      if (!code) chips.forEach((c) => c.setAttribute('aria-pressed', 'false'));
+   }
+
+   function showTip(id) {
+      const s = byId.get(id);
+      const n = tree.nodes.get(id);
+      const shape = n.g.querySelector('.t-shape').getBoundingClientRect();
+      const box = stage.getBoundingClientRect();
+      tip.style.setProperty('--c', s.line.color);
+      tip.innerHTML = `<b>${esc(s.full)}</b><span>${esc(s.desc)}</span><em>Click for the real-life use case</em>`;
+      tip.hidden = false;
+      const half = tip.offsetWidth / 2;
+      const x = Math.min(Math.max(shape.left + shape.width / 2 - box.left, half + 8), box.width - half - 8);
+      tip.style.left = `${x}px`;
+      tip.style.top = `${Math.max(shape.top - box.top, tip.offsetHeight + 26)}px`;
+   }
+
+   svg.addEventListener('pointerover', (e) => {
+      const node = e.target.closest('.t-node');
+      if (node) {
+         lightNode(node.dataset.id);
+         if (e.pointerType !== 'touch') showTip(node.dataset.id);
+         return;
+      }
+      lightNode(null);
+      tip.hidden = true;
+      const branchEl = e.target.closest('.t-spine, .t-limb');
+      if (branchEl && e.pointerType !== 'touch') focusBranch(branchEl.dataset.code);
+   });
+   svg.addEventListener('pointerleave', () => {
+      lightNode(null);
+      tip.hidden = true;
+      if (focusCode && !chips.some((c) => c.getAttribute('aria-pressed') === 'true')) focusBranch(null);
+   });
+   svg.addEventListener('click', (e) => {
+      if (zoom.wasDrag()) return;
+      const node = e.target.closest('.t-node');
+      if (node) { openStop(node.dataset.id, null); return; }
+      const branchEl = e.target.closest('.t-spine, .t-limb');
+      if (branchEl) zoomToBranch(branchEl.dataset.code, false);
+   });
+
+   /* ======================================================================
+      Branch list and chips
+      ====================================================================== */
+   const linesBox = $('#lines');
    const chipsNav = $('#chips');
    const sections = [];
    const stopButtons = new Map();
+   const chips = [];
+
+   const lettered = (name) => name.split('').map((ch, i) => `<span class="ch" style="--i:${i}">${esc(ch)}</span>`).join('');
 
    LINES.forEach((line) => {
       const code = line.code.toLowerCase();
 
-      const chip = document.createElement('a');
+      const chip = document.createElement('button');
+      chip.type = 'button';
       chip.className = 'chip';
-      chip.href = '#line-' + code;
+      chip.dataset.code = line.code;
+      chip.setAttribute('aria-pressed', 'false');
       chip.style.setProperty('--c', line.color);
-      chip.innerHTML = `<span class="roundel" aria-hidden="true">${line.code}</span>${esc(line.short || line.name)}`;
+      chip.innerHTML = `<span class="leaf-badge" aria-hidden="true">${line.code}</span>${esc(line.short || line.name)}`;
+      chip.addEventListener('click', () => {
+         if (chip.getAttribute('aria-pressed') === 'true') { focusBranch(null); heartView(true); return; }
+         zoomToBranch(line.code, true);
+      });
       chipsNav.appendChild(chip);
+      chips.push(chip);
 
       const sec = document.createElement('section');
       sec.className = 'line';
-      sec.id = 'line-' + code;
+      sec.id = 'branch-' + code;
       sec.style.setProperty('--c', line.color);
       sec.setAttribute('aria-labelledby', sec.id + '-title');
       sec.innerHTML = `
          <header class="line-head">
-            <span class="roundel" aria-hidden="true">${line.code}</span>
+            <span class="leaf-badge" aria-hidden="true">${line.code}</span>
             <div class="line-titles">
-               <h2 id="${sec.id}-title">${esc(line.name)}</h2>
+               <h3 id="${sec.id}-title">${esc(line.name)}</h3>
                <p>${esc(line.blurb)}</p>
             </div>
-            <span class="line-count"></span>
+            <div class="line-side">
+               <span class="line-count"></span>
+               <button type="button" class="show-on-tree" data-code="${line.code}">Show on the tree</button>
+            </div>
          </header>
          <ol class="stops"></ol>`;
       const list = $('.stops', sec);
       const items = [];
-
       STOPS.filter((s) => s.line === line).forEach((s) => {
          const li = document.createElement('li');
          li.innerHTML = `
             <button type="button" class="stop lv-${s.level}" data-id="${s.id}">
                <span class="mark mark-${s.level}" aria-hidden="true"></span>
-               <span class="stop-name">${prefixHTML(s)}<span class="nm" data-text="${esc(s.name)}">${esc(s.name)}</span></span>
+               <span class="stop-name">${prefixHTML(s)}<span class="nm" aria-hidden="true">${lettered(s.name)}</span><span class="visually-hidden">${esc(s.name)}</span></span>
                <span class="stop-desc">${esc(s.desc)}<span class="visually-hidden learned-note"></span></span>
             </button>`;
          list.appendChild(li);
          items.push({ li, stop: s });
          stopButtons.set(s.id, $('.stop', li));
       });
-
-      main.appendChild(sec);
+      $('.show-on-tree', sec).addEventListener('click', () => zoomToBranch(line.code, true));
+      linesBox.appendChild(sec);
       sections.push({ sec, line, items, chip, countEl: $('.line-count', sec) });
+   });
+
+   // ripple the letters when you hover a command
+   function wave(btn) {
+      if (reduceMotion) return;
+      const nm = $('.nm', btn);
+      if (nm.classList.contains('is-waving')) return;
+      nm.classList.add('is-waving');
+      setTimeout(() => nm.classList.remove('is-waving'), 650 + nm.children.length * 30);
+   }
+   linesBox.addEventListener('pointerover', (e) => {
+      const btn = e.target.closest('.stop');
+      if (btn && !btn.contains(e.relatedTarget)) {
+         wave(btn);
+         lightNode(btn.dataset.id);
+      }
+   });
+   linesBox.addEventListener('pointerout', (e) => {
+      const btn = e.target.closest('.stop');
+      if (btn && !btn.contains(e.relatedTarget)) lightNode(null);
+   });
+   linesBox.addEventListener('focusin', (e) => { if (e.target.classList.contains('stop')) wave(e.target); });
+   linesBox.addEventListener('click', (e) => {
+      const btn = e.target.closest('.stop');
+      if (btn) openStop(btn.dataset.id, btn);
    });
 
    /* ---------- Search and level filter ---------- */
@@ -121,28 +283,42 @@
    const emptyEl = $('#empty');
    let query = '';
    let level = 'all';
+   let matches = [];
 
    function applyFilter() {
       const q = query.trim().toLowerCase();
       let shown = 0;
+      matches = [];
       sections.forEach(({ sec, line, items, chip, countEl }) => {
          let n = 0;
          items.forEach(({ li, stop }) => {
             const ok = (level === 'all' || stop.level === level) && (!q || stop.hay.includes(q));
             li.hidden = !ok;
-            mapStops.get(stop.id)?.classList.toggle('is-out', !ok);
-            if (ok) n++;
+            const node = tree.nodes.get(stop.id);
+            node.g.classList.toggle('is-out', !ok);
+            node.g.classList.toggle('is-match', ok && Boolean(q));
+            if (node.twig) node.twig.classList.toggle('is-out', !ok);
+            if (ok) { n++; if (q) matches.push(stop.id); }
          });
          sec.hidden = n === 0;
          chip.classList.toggle('is-empty', n === 0);
-         countEl.textContent = n === line.stops.length ? `${n} stops` : `${n} of ${line.stops.length} stops`;
+         countEl.textContent = n === line.stops.length ? `${n} commands` : `${n} of ${line.stops.length} commands`;
          shown += n;
       });
       emptyEl.hidden = shown > 0;
       $('#emptyQuery').textContent = q ? `“${query.trim()}”` : 'these filters';
    }
+   function zoomToMatches() {
+      if (!matches.length) return;
+      const pts = matches.map((id) => tree.nodes.get(id));
+      const xs = pts.map((p) => p.x), ys = pts.map((p) => p.y);
+      const pad = 140;
+      stage.parentElement.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+      zoom.fitBox(Math.min(...xs) - pad, Math.min(...ys) - pad, Math.max(...xs) + pad, Math.max(...ys) + pad, true);
+   }
 
    searchInput.addEventListener('input', () => { query = searchInput.value; applyFilter(); });
+   searchInput.addEventListener('keydown', (e) => { if (e.key === 'Enter') { e.preventDefault(); zoomToMatches(); } });
    levelButtons.forEach((btn) => {
       btn.addEventListener('click', () => {
          level = btn.dataset.level;
@@ -157,207 +333,8 @@
       searchInput.focus();
    });
 
-   /* ---------- "You are here" chip while scrolling ---------- */
-   if ('IntersectionObserver' in window) {
-      const visible = new Set();
-      const io = new IntersectionObserver((entries) => {
-         entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
-         const firstVisible = sections.find(({ sec }) => visible.has(sec));
-         sections.forEach(({ sec, chip }) => {
-            const on = firstVisible && firstVisible.sec === sec;
-            chip.setAttribute('aria-current', String(Boolean(on)));
-            if (on && chipsNav.scrollWidth > chipsNav.clientWidth) {
-               const left = chip.offsetLeft - chipsNav.clientWidth / 2 + chip.clientWidth / 2;
-               chipsNav.scrollTo({ left, behavior: reduceMotion ? 'auto' : 'smooth' });
-            }
-         });
-      }, { rootMargin: '-140px 0px -55% 0px' });
-      sections.forEach(({ sec }) => io.observe(sec));
-   }
-
-   /* ---------- Split-flap effect on hover ---------- */
-   const GLYPHS = 'abcdefghijklmnopqrstuvwxyz0123456789';
-   function flap(el) {
-      if (reduceMotion || !el || el.dataset.flapping) return;
-      const target = el.dataset.text;
-      const frames = Math.round(4 + target.length * 1.3);
-      let frame = 0;
-      el.dataset.flapping = '1';
-      const timer = setInterval(() => {
-         let out = '';
-         for (let i = 0; i < target.length; i++) {
-            const ch = target[i];
-            out += (ch === '-' || frame >= 2 + i * 1.3) ? ch : GLYPHS[(Math.random() * GLYPHS.length) | 0];
-         }
-         el.textContent = out;
-         if (++frame > frames) {
-            clearInterval(timer);
-            el.textContent = target;
-            delete el.dataset.flapping;
-         }
-      }, 30);
-   }
-   main.addEventListener('pointerover', (e) => {
-      const btn = e.target.closest('.stop');
-      if (btn && !btn.contains(e.relatedTarget)) flap($('.nm', btn));
-   });
-   main.addEventListener('focusin', (e) => {
-      if (e.target.classList.contains('stop')) flap($('.nm', e.target));
-   });
-   main.addEventListener('click', (e) => {
-      const btn = e.target.closest('.stop');
-      if (btn) openStop(btn.dataset.id, btn);
-   });
-
    /* ======================================================================
-      The hero map
-      ====================================================================== */
-   const NS = 'http://www.w3.org/2000/svg';
-   const svg = $('#map');
-   const mapFig = $('.map');
-   const mapTip = $('#mapTip');
-   const mapStops = new Map();
-   const svgEl = (tag, attrs = {}) => {
-      const el = document.createElementNS(NS, tag);
-      for (const k in attrs) el.setAttribute(k, attrs[k]);
-      return el;
-   };
-
-   const TRUNK_Y = 220;
-   const LANE_GAP = 35;
-   const END_X = 1166;          // terminus roundel
-   const DOT_END = 1132;
-   // inner lane first; up lanes go above main, down lanes below
-   const LANES = { up: ['AM', 'AI', 'IO', 'UI', 'EX'], down: ['LM', 'LI', 'SY', 'IH', 'DF'] };
-
-   function roundedPath(points, r = 16) {
-      let d = `M${points[0][0]},${points[0][1]}`;
-      for (let i = 1; i < points.length - 1; i++) {
-         const [px, py] = points[i - 1];
-         const [cx, cy] = points[i];
-         const [nx, ny] = points[i + 1];
-         const l1 = Math.hypot(cx - px, cy - py);
-         const l2 = Math.hypot(nx - cx, ny - cy);
-         const a = Math.min(r, l1 / 2), b = Math.min(r, l2 / 2);
-         d += ` L${cx - ((cx - px) / l1) * a},${cy - ((cy - py) / l1) * a}`;
-         d += ` Q${cx},${cy} ${cx + ((nx - cx) / l2) * b},${cy + ((ny - cy) / l2) * b}`;
-      }
-      const last = points[points.length - 1];
-      return d + ` L${last[0]},${last[1]}`;
-   }
-
-   function geometryFor(line) {
-      if (line.code === 'PO') {
-         return { points: [[40, TRUNK_Y], [END_X, TRUNK_Y]], y: TRUNK_Y, startX: 432, order: 0 };
-      }
-      const dir = LANES.up.includes(line.code) ? -1 : 1;
-      const j = (dir < 0 ? LANES.up : LANES.down).indexOf(line.code);   // 0 = inner
-      const offset = LANE_GAP * (j + 1);
-      const forkX = 60 + (4 - j) * 75;          // outer lanes fork first
-      const bendX = forkX + offset;
-      const y = TRUNK_Y + dir * offset;
-      return { points: [[forkX, TRUNK_Y], [bendX, y], [END_X, y]], y, startX: bendX + 28, order: 5 - j };
-   }
-
-   const groups = [];
-   LINES.forEach((line) => {
-      const geo = geometryFor(line);
-      const g = svgEl('g', { class: 'm-group', 'data-code': line.code });
-      g.style.setProperty('--c', line.color);
-
-      const path = svgEl('path', { class: 'm-line', d: roundedPath(geo.points) });
-      g.appendChild(path);
-
-      // stops along the horizontal part of the line
-      const stopsG = svgEl('g', { class: 'm-stops' });
-      const lineStops = STOPS.filter((s) => s.line === line);
-      const n = lineStops.length;
-      const step = n > 1 ? (DOT_END - geo.startX) / (n - 1) : 0;
-      lineStops.forEach((s, i) => {
-         const x = +(geo.startX + step * i).toFixed(1);
-         const sg = svgEl('g', { class: `m-stop lv-${s.level}`, 'data-id': s.id });
-         sg.appendChild(svgEl('circle', { class: 'hit', cx: x, cy: geo.y, r: Math.max(7, step / 2) }));
-         if (s.level === 'deep') {
-            sg.appendChild(svgEl('rect', { class: 'dot', x: x - 1.6, y: geo.y - 9, width: 3.2, height: 9, rx: 1.6 }));
-         } else {
-            sg.appendChild(svgEl('circle', { class: 'dot', cx: x, cy: geo.y, r: s.level === 'everyday' ? 6.4 : 3.3 }));
-         }
-         stopsG.appendChild(sg);
-         mapStops.set(s.id, sg);
-      });
-      g.appendChild(stopsG);
-
-      // label and terminus
-      const label = svgEl('text', { class: 'm-label', x: geo.startX - 4, y: geo.y - 15 });
-      label.textContent = (line.short || line.name) + '  ';
-      const count = svgEl('tspan', { class: 'm-count' });
-      count.textContent = String(n);
-      label.appendChild(count);
-      g.appendChild(label);
-
-      const term = svgEl('g', { class: 'm-term' });
-      term.appendChild(svgEl('circle', { cx: END_X, cy: geo.y, r: 15 }));
-      const termText = svgEl('text', { x: END_X, y: geo.y + 1 });
-      termText.textContent = line.code;
-      term.appendChild(termText);
-      g.appendChild(term);
-
-      groups.push({ g, path, stopsG, order: geo.order, line });
-   });
-
-   // draw branches under the trunk so the forks look clean
-   groups.slice().sort((a, b) => b.order - a.order).forEach(({ g }) => svg.appendChild(g));
-
-   // Draw-on animation: one orchestrated moment on page load
-   if (!reduceMotion) {
-      svg.classList.add('is-pre');
-      const ordered = groups.slice().sort((a, b) => a.order - b.order);
-      ordered.forEach(({ path, stopsG }, i) => {
-         const len = path.getTotalLength();
-         path.style.strokeDasharray = len;
-         path.style.strokeDashoffset = len;
-         path.style.transition = `stroke-dashoffset 1.15s cubic-bezier(.65,.05,.25,1) ${i * 95}ms`;
-         stopsG.style.transitionDelay = `${650 + i * 95}ms`;
-      });
-      requestAnimationFrame(() => requestAnimationFrame(() => {
-         svg.classList.remove('is-pre');
-         ordered.forEach(({ path }) => { path.style.strokeDashoffset = '0'; });
-      }));
-   }
-
-   // Map interaction: trace a line, preview a stop, click to open
-   function focusLine(code) {
-      mapFig.classList.toggle('has-focus', Boolean(code));
-      groups.forEach(({ g, line }) => g.classList.toggle('is-focus', line.code === code));
-   }
-   function showTip(stopG) {
-      const s = byId.get(stopG.dataset.id);
-      const dot = stopG.querySelector('.dot').getBoundingClientRect();
-      const fig = mapFig.getBoundingClientRect();
-      mapTip.style.setProperty('--c', s.line.color);
-      mapTip.innerHTML = `<b>${esc(s.full)}</b><span>${esc(s.desc)}</span>`;
-      mapTip.hidden = false;
-      const half = mapTip.offsetWidth / 2;
-      const x = Math.min(Math.max(dot.left + dot.width / 2 - fig.left, half), fig.width - half);
-      mapTip.style.left = x + 'px';
-      mapTip.style.top = (dot.top - fig.top) + 'px';
-   }
-   svg.addEventListener('pointerover', (e) => {
-      const g = e.target.closest('.m-group');
-      focusLine(g ? g.dataset.code : null);
-      const st = e.target.closest('.m-stop');
-      if (st) showTip(st); else mapTip.hidden = true;
-   });
-   svg.addEventListener('pointerleave', () => { focusLine(null); mapTip.hidden = true; });
-   svg.addEventListener('click', (e) => {
-      const st = e.target.closest('.m-stop');
-      if (st) { openStop(st.dataset.id); return; }
-      const g = e.target.closest('.m-group');
-      if (g) document.getElementById('line-' + g.dataset.code.toLowerCase()).scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-   });
-
-   /* ======================================================================
-      Progress and learned stops
+      Progress and learned commands
       ====================================================================== */
    const track = $('#progressTrack');
    const segFills = new Map();
@@ -371,15 +348,10 @@
       track.appendChild(seg);
       segFills.set(line, fill);
    });
-
-   function lineLearned(line) {
-      return line.stops.filter((s) => learned.has(line.code.toLowerCase() + '-' + s.name)).length;
-   }
+   const lineLearned = (line) => line.stops.filter((s) => learned.has(line.code.toLowerCase() + '-' + s.name)).length;
    function updateProgress() {
       $('#learnedCount').textContent = learned.size;
-      LINES.forEach((line) => {
-         segFills.get(line).style.width = (lineLearned(line) / line.stops.length) * 100 + '%';
-      });
+      LINES.forEach((line) => { segFills.get(line).style.width = (lineLearned(line) / line.stops.length) * 100 + '%'; });
       sections.forEach(({ sec, line }) => sec.classList.toggle('is-complete', lineLearned(line) === line.stops.length));
    }
    function paintLearned(id) {
@@ -387,7 +359,7 @@
       const btn = stopButtons.get(id);
       btn.classList.toggle('is-learned', on);
       $('.learned-note', btn).textContent = on ? ' (learned)' : '';
-      mapStops.get(id).classList.toggle('is-learned', on);
+      tree.nodes.get(id).g.classList.toggle('is-learned', on);
    }
    STOPS.forEach((s) => paintLearned(s.id));
    updateProgress();
@@ -453,7 +425,6 @@
          return n;
       });
       const fill = (p, n) => { if (n._text) { n._text.textContent = p.text; n._cmt.textContent = p.comment; } };
-
       if (!animate || reduceMotion) {
          parsed.forEach((p, i) => fill(p, nodes[i]));
          return parsed;
@@ -501,7 +472,7 @@
    }
 
    /* ======================================================================
-      Stop drawer
+      Command drawer
       ====================================================================== */
    const drawer = $('#drawer');
    const dBody = $('.drawer-body', drawer);
@@ -519,20 +490,22 @@
       const s = byId.get(id);
       if (!s) return;
       const swapping = drawer.open;
+      if (current) tree.nodes.get(current.id).g.classList.remove('is-current');
       current = s;
+      tree.nodes.get(s.id).g.classList.add('is-current');
       if (!drawer.open) returnFocus = trigger || document.activeElement;
+      tip.hidden = true;
 
       drawer.style.setProperty('--c', s.line.color);
-      $('#dRoundel').textContent = s.line.code;
-      $('#dLine').textContent = s.line.name;
-      $('#dPos').textContent = `Stop ${s.si + 1} of ${s.line.stops.length}`;
+      $('#dBadge').textContent = s.line.code;
+      $('#dLine').textContent = `${s.line.short || s.line.name} branch`;
+      $('#dPos').textContent = `${s.si + 1} of ${s.line.stops.length}`;
       $('#dLevel').innerHTML = `<span class="mark mark-${s.level}" aria-hidden="true"></span>${LEVEL_LABEL[s.level]}`;
       $('#dName').innerHTML = (s.prefix ? prefixHTML(s) + ' ' : '') + esc(s.name);
       $('#dDesc').textContent = s.desc;
       $('#dStory').textContent = s.story;
       $('#dTip').textContent = s.tip;
       $('#dDocs').href = s.docs;
-      dCopy.hidden = false;
       dCopy.textContent = 'Copy';
       dCopy.classList.remove('is-done');
       paintLearnButton();
@@ -548,17 +521,14 @@
       dCopy.hidden = !copyText(currentParsed);
       setHash(s.id);
    }
-
    function paintLearnButton() {
       const on = learned.has(current.id);
       dLearn.setAttribute('aria-pressed', String(on));
       dLearn.textContent = on ? 'Learned' : 'Mark as learned';
    }
-
    function step(dir) {
       if (!current) return;
-      const next = STOPS[(current.index + dir + STOPS.length) % STOPS.length];
-      openStop(next.id);
+      openStop(STOPS[(current.index + dir + STOPS.length) % STOPS.length].id);
    }
 
    dLearn.addEventListener('click', () => {
@@ -568,7 +538,7 @@
       } else {
          learned.add(id);
          const done = lineLearned(current.line) === current.line.stops.length;
-         burst(dLearn, [current.line.color, '#EEF1FA', current.line.color], done ? 170 : 60);
+         burst(dLearn, [current.line.color, '#3DDC97', '#B5E853', '#BFE3F2'], done ? 170 : 60);
       }
       store.set('learned', [...learned]);
       paintLearned(id);
@@ -601,21 +571,12 @@
    const qOptions = $('#qOptions');
    const qResult = $('#qResult');
    const qScope = $('#qScope');
-   const quizState = {
-      streak: 0,
-      best: store.get('best', 0),
-      scope: store.get('scope', 'everyday'),
-      answer: null,
-      recent: [],
-      locked: false,
-   };
+   const quizState = { streak: 0, best: store.get('best', 0), scope: store.get('scope', 'everyday'), answer: null, recent: [], locked: false };
    qScope.value = quizState.scope;
 
-   function quizPool() {
-      return STOPS.filter((s) => quizState.scope === 'all'
-         || s.level === 'everyday'
-         || (quizState.scope === 'handy' && s.level === 'handy'));
-   }
+   const quizPool = () => STOPS.filter((s) => quizState.scope === 'all'
+      || s.level === 'everyday'
+      || (quizState.scope === 'handy' && s.level === 'handy'));
    function maskStory(s) {
       // hide "git stash", "stash" and file names like ".gitignore" so the story doesn't give it away
       const n = escRe(s.name);
@@ -624,7 +585,7 @@
    }
    function paintScore(hot) {
       const streak = $('#qStreak');
-      streak.textContent = (quizState.streak >= 3 ? '🔥 ' : '') + 'Streak ' + quizState.streak;
+      streak.textContent = (quizState.streak >= 3 ? '🌻 ' : '') + 'Streak ' + quizState.streak;
       streak.classList.toggle('is-hot', Boolean(hot) && quizState.streak >= 3);
       $('#qBest').textContent = 'Best ' + quizState.best;
    }
@@ -637,9 +598,7 @@
       if (quizState.recent.length > Math.min(12, pool.length - 4)) quizState.recent.shift();
       quizState.answer = answer;
       quizState.locked = false;
-
-      const others = shuffle(pool.filter((s) => s.name !== answer.name)).slice(0, 3);
-      const options = shuffle([answer, ...others]);
+      const options = shuffle([answer, ...shuffle(pool.filter((s) => s.name !== answer.name)).slice(0, 3)]);
       $('#qStory').innerHTML = maskStory(answer);
       qOptions.innerHTML = '';
       options.forEach((s) => {
@@ -669,8 +628,8 @@
             quizState.best = quizState.streak;
             store.set('best', quizState.best);
          }
-         burst(btn, [a.line.color, '#EEF1FA', '#F05033', '#F2E14C', '#3CC8F0'], quizState.streak % 5 === 0 ? 180 : 80);
-         $('#qVerdict').textContent = pick(['Nailed it.', 'Correct.', 'Right on track.', 'Exactly right.']) + ` It's ${a.full}.`;
+         burst(btn, [a.line.color, '#FFC93C', '#3DDC97', '#F15BB5', '#BFE3F2'], quizState.streak % 5 === 0 ? 180 : 80);
+         $('#qVerdict').textContent = pick(['Nailed it.', 'Correct.', 'In full bloom.', 'Exactly right.']) + ` It's ${a.full}.`;
       } else {
          btn.classList.add('is-wrong');
          quizState.streak = 0;
@@ -681,6 +640,11 @@
       renderExample($('#qExample'), a.example, false);
       qResult.hidden = false;
       $('#qNext').focus();
+   }
+   function openQuiz() {
+      paintScore(false);
+      if (!quiz.open) quiz.showModal();
+      nextQuestion();
    }
 
    qOptions.addEventListener('click', (e) => {
@@ -701,16 +665,12 @@
    });
    $('#qClose').addEventListener('click', () => quiz.close());
    quiz.addEventListener('click', (e) => { if (e.target === quiz) quiz.close(); });
-
-   $('#quizBtn').addEventListener('click', () => {
-      paintScore(false);
-      quiz.showModal();
-      nextQuestion();
-   });
+   quiz.addEventListener('close', () => { if (location.hash === '#quiz') setHash(null); });
+   $('#quizBtn').addEventListener('click', openQuiz);
    $('#surpriseBtn').addEventListener('click', (e) => openStop(pick(STOPS).id, e.currentTarget));
 
    /* ======================================================================
-      Confetti
+      Petal burst: leaves, petals and raindrops
       ====================================================================== */
    const canvas = $('#confetti');
    const ctx = canvas.getContext('2d');
@@ -719,32 +679,31 @@
 
    function burst(origin, colors, count = 70) {
       if (reduceMotion || !ctx) return;
-      const open = [...document.querySelectorAll('dialog[open]')].pop();
-      const host = open || document.body;
+      const host = [...document.querySelectorAll('dialog[open]')].pop() || document.body;
       if (canvas.parentNode !== host) host.appendChild(canvas);
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = innerWidth * dpr;
       canvas.height = innerHeight * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
       const r = origin.getBoundingClientRect();
-      const cx = r.left + r.width / 2;
-      const cy = r.top + r.height / 2;
+      const cx = r.left + r.width / 2, cy = r.top + r.height / 2;
       for (let i = 0; i < count; i++) {
-         const angle = -Math.PI / 2 + (Math.random() - .5) * Math.PI * 1.1;
-         const speed = 5 + Math.random() * 9;
+         const angle = -Math.PI / 2 + (Math.random() - 0.5) * Math.PI * 1.1;
+         const speed = 4 + Math.random() * 8;
+         const kind = Math.random();
          particles.push({
-            x: cx + (Math.random() - .5) * r.width * .6,
+            x: cx + (Math.random() - 0.5) * r.width * 0.6,
             y: cy,
             vx: Math.cos(angle) * speed,
             vy: Math.sin(angle) * speed,
-            size: 5 + Math.random() * 6,
+            size: 7 + Math.random() * 7,
             rot: Math.random() * Math.PI,
-            vr: (Math.random() - .5) * .35,
-            color: colors[i % colors.length],
-            round: Math.random() < .35,
+            vr: (Math.random() - 0.5) * 0.25,
+            sway: Math.random() * Math.PI * 2,
+            color: kind < 0.2 ? '#BFE3F2' : colors[i % colors.length],
+            shape: kind < 0.2 ? 'drop' : kind < 0.6 ? 'leaf' : 'petal',
             life: 0,
-            max: 70 + Math.random() * 50,
+            max: 80 + Math.random() * 50,
          });
       }
       if (!rafId) rafId = requestAnimationFrame(tick);
@@ -754,24 +713,27 @@
       particles = particles.filter((p) => p.life < p.max);
       particles.forEach((p) => {
          p.life++;
-         p.vy += .28;
-         p.vx *= .985;
-         p.vy *= .985;
-         p.x += p.vx;
+         p.vy += 0.2;
+         p.vx *= 0.975;
+         p.vy *= 0.975;
+         p.sway += 0.12;
+         p.x += p.vx + Math.sin(p.sway) * (p.shape === 'drop' ? 0 : 0.9);   // leaves flutter as they fall
          p.y += p.vy;
          p.rot += p.vr;
          ctx.globalAlpha = Math.max(0, 1 - p.life / p.max);
          ctx.fillStyle = p.color;
          ctx.save();
          ctx.translate(p.x, p.y);
-         ctx.rotate(p.rot);
-         if (p.round) {
-            ctx.beginPath();
-            ctx.arc(0, 0, p.size / 2.4, 0, Math.PI * 2);
-            ctx.fill();
+         ctx.rotate(p.shape === 'drop' ? 0 : p.rot);
+         ctx.beginPath();
+         if (p.shape === 'drop') {
+            ctx.arc(0, 0, p.size / 4, 0, Math.PI * 2);
+         } else if (p.shape === 'leaf') {
+            ctx.ellipse(0, 0, p.size / 2, p.size / 4.5, 0, 0, Math.PI * 2);
          } else {
-            ctx.fillRect(-p.size / 2, -p.size / 4, p.size, p.size / 2);
+            ctx.ellipse(0, 0, p.size / 2.6, p.size / 3.4, 0, 0, Math.PI * 2);
          }
+         ctx.fill();
          ctx.restore();
       });
       ctx.globalAlpha = 1;
@@ -779,9 +741,15 @@
       if (!rafId) ctx.clearRect(0, 0, innerWidth, innerHeight);
    }
 
-   /* ======================================================================
-      Keyboard
-      ====================================================================== */
+   /* ---------- Ripple out to other pages ---------- */
+   document.addEventListener('click', (e) => {
+      const a = e.target.closest('a[data-ripple]');
+      if (!a || !window.GitRain || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      window.GitRain.rippleTo(a.href, e.clientX, e.clientY, '#3DDC97');
+   });
+
+   /* ---------- Keyboard ---------- */
    document.addEventListener('keydown', (e) => {
       const typing = /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName);
       if (e.key === '/' && !typing && !drawer.open && !quiz.open) {
@@ -795,23 +763,18 @@
       }
    });
 
-   /* ---------- Start ---------- */
+   /* ---------- Links from the home page: #quiz, #line-po, #po-rebase ---------- */
    applyFilter();
    const openFromHash = () => {
       const id = decodeURIComponent((location.hash || '').slice(1));
-      if (id === 'quiz') {                     // linked from the home page
-         if (!quiz.open) { paintScore(false); quiz.showModal(); nextQuestion(); }
-         return;
-      }
+      if (id === 'quiz') { openQuiz(); return; }
       if (id.startsWith('line-')) {
-         const sec = document.getElementById(id);
-         // wait for the fonts so the page above doesn't change height mid-scroll
-         if (sec) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => sec.scrollIntoView());
+         const code = id.slice(5).toUpperCase();
+         (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => zoomToBranch(code, true));
          return;
       }
       if (byId.has(id) && !(drawer.open && current && current.id === id)) openStop(id);
    };
-   quiz.addEventListener('close', () => { if (location.hash === '#quiz') setHash(null); });
    openFromHash();
    window.addEventListener('hashchange', openFromHash);
 })();

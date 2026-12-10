@@ -3,64 +3,51 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Git Commands: every command on one map</title>
-   <meta name="claude:search" content="An interactive transit map of every Git command, where each category is a colored line and each command is a stop. Open a stop for a real-life use case, an animated terminal example and a pro tip, then test yourself in a quiz. Dark night-map style with glowing hover effects, search, filters and learned-progress tracking. A Git cheat sheet and command reference.">
-   <meta property="og:title" content="Git Commands: every command on one map">
-   <meta name="description" content="An interactive transit map of every Git command, with real-life use cases, examples, pro tips and a quiz.">
-   <meta name="theme-color" content="#131A35">
+   <title>The Git tree: every command, grown from one sunflower</title>
+   <meta name="claude:search" content="An interactive radial tree of every Git command, set in a rainy forest. The most common commands are seeds in a sunflower at the centre, and each command family grows out as a branch with handy commands as leaves and low-level plumbing as buds at the tips. Zoom, pan and tap any command for a real-life use case, an example and a pro tip, or take the quiz. A Git cheat sheet and command reference.">
+   <meta name="description" content="Every Git command on one tree: everyday commands at the heart, branches growing out, and a real-life use case for each one.">
+   <meta name="theme-color" content="#0C1E19">
    <link rel="icon" href="../Logo/git-logo.png">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/overpass@5/index.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/full.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/overpass-mono@5/index.css">
+   <link rel="stylesheet" href="../CSS/Theme.css">
    <link rel="stylesheet" href="../CSS/Git-Commands.css">
 </head>
 <body>
-   <a class="skip-link" href="#lines">Skip to the commands</a>
+   <canvas class="rain" aria-hidden="true"></canvas>
+   <div class="fog" aria-hidden="true"><span></span><span></span><span></span></div>
+   <div class="lightning" aria-hidden="true"></div>
+   <a class="skip-link" href="#branches">Skip to the command list</a>
 
-   <header class="hero">
-      <div class="hero-bar">
-         <a class="brand-link" href="../../index.html" aria-label="Back to the Git Commands home page">
-            <img class="brand" src="../Logo/git-logo.png" alt="" width="96" height="66">
-         </a>
-         <nav class="hero-links" aria-label="Site">
-            <a class="repo-link" href="../../index.html">Home</a>
-            <a class="repo-link" href="https://kaleiasmith.com">KaleiaSmith.com</a>
-            <a class="repo-link" href="https://github.com/TriLiCiT/Git-Commands">Source on GitHub</a>
-         </nav>
-      </div>
-
-      <div class="hero-copy">
-         <h1>Every Git command, on one map.</h1>
-         <p class="lede">
-            <strong id="statStops">186</strong> commands on <strong id="statLines">11</strong> lines.
-            Big stations are the ones you'll use every day. Open any stop for a real-life story,
-            then take the quiz to make it stick.
-         </p>
-         <div class="hero-actions">
-            <button class="btn btn-primary" id="quizBtn" type="button">Quiz me</button>
-            <button class="btn" id="surpriseBtn" type="button">Surprise me</button>
-            <div class="progress" aria-live="polite">
-               <div class="progress-track" id="progressTrack" aria-hidden="true"></div>
-               <span class="progress-label"><strong id="learnedCount">0</strong> of <span id="totalCount">186</span> learned</span>
-            </div>
-         </div>
-      </div>
-
-      <figure class="map">
-         <div class="map-scroll">
-            <svg id="map" viewBox="0 0 1200 440" role="img" aria-labelledby="mapTitle">
-               <title id="mapTitle">Transit map of Git command categories. Each line is a category and each dot is a command.</title>
-            </svg>
-         </div>
-         <figcaption class="legend">
-            <span class="legend-item"><span class="mark mark-everyday" aria-hidden="true"></span>Everyday</span>
-            <span class="legend-item"><span class="mark mark-handy" aria-hidden="true"></span>Handy</span>
-            <span class="legend-item"><span class="mark mark-deep" aria-hidden="true"></span>Under the hood</span>
-            <span class="legend-hint hint-pointer">Hover a line to trace it. Click any dot to open that stop.</span>
-            <span class="legend-hint hint-touch">Swipe the map sideways to see every line. Tap any dot to open that stop.</span>
-         </figcaption>
-         <div class="map-tip" id="mapTip" role="tooltip" hidden></div>
-      </figure>
+   <header class="topbar">
+      <a class="brand" href="../../index.html" data-ripple>
+         <img src="../Logo/git-logo.png" alt="" width="64" height="44">
+         <span>Git Commands</span>
+      </a>
+      <nav class="top-links" aria-label="Site">
+         <a href="../../index.html" data-ripple>Home</a>
+         <a href="https://github.com/TriLiCiT/Git-Commands">GitHub</a>
+         <a class="top-home" href="https://kaleiasmith.com">KaleiaSmith.com</a>
+      </nav>
    </header>
+
+   <section class="intro" aria-labelledby="pageTitle">
+      <h1 id="pageTitle">Every Git command, grown from one&nbsp;tree.</h1>
+      <p class="lede">
+         The <strong id="statEveryday">28</strong> everyday commands are seeds in the sunflower at the heart.
+         <strong id="statLines">11</strong> branches grow out from it, with handy commands as leaves and plumbing as buds at the tips.
+         Tap anything for a real-life use case.
+      </p>
+      <div class="intro-actions">
+         <button class="btn btn-primary" id="quizBtn" type="button">Quiz me</button>
+         <button class="btn" id="surpriseBtn" type="button">Surprise me</button>
+         <div class="progress" aria-live="polite">
+            <div class="progress-track" id="progressTrack" aria-hidden="true"></div>
+            <span class="progress-label"><strong id="learnedCount">0</strong> of <span id="totalCount">186</span> learned</span>
+         </div>
+      </div>
+   </section>
 
    <div class="toolbar" id="toolbar">
       <div class="toolbar-inner">
@@ -76,26 +63,68 @@
             <button type="button" role="radio" aria-checked="false" data-level="handy">Handy</button>
             <button type="button" role="radio" aria-checked="false" data-level="deep">Under the hood</button>
          </div>
-         <nav class="chips" id="chips" aria-label="Jump to a line"></nav>
+         <nav class="chips" id="chips" aria-label="Show a branch on the tree"></nav>
       </div>
    </div>
 
-   <main id="lines" tabindex="-1"></main>
+   <section class="stage-wrap" aria-label="The Git tree">
+      <div class="stage" id="stage">
+         <svg id="tree" role="img" aria-labelledby="treeTitle">
+            <title id="treeTitle">Radial tree of Git commands. Everyday commands sit in a sunflower at the centre; branches for each command family grow outward.</title>
+         </svg>
+         <div class="stage-controls">
+            <button class="icon-btn" id="zoomIn" type="button" aria-label="Zoom in" title="Zoom in">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button class="icon-btn" id="zoomOut" type="button" aria-label="Zoom out" title="Zoom out">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg>
+            </button>
+            <button class="icon-btn" id="zoomHeart" type="button" aria-label="Zoom to the sunflower" title="Zoom to the sunflower">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.5"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/></svg>
+            </button>
+            <button class="icon-btn" id="zoomFit" type="button" aria-label="Show the whole tree" title="Show the whole tree">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>
+            </button>
+         </div>
+         <div class="stage-legend">
+            <span><span class="mark mark-everyday" aria-hidden="true"></span>Everyday seed</span>
+            <span><span class="mark mark-handy" aria-hidden="true"></span>Handy leaf</span>
+            <span><span class="mark mark-deep" aria-hidden="true"></span>Under-the-hood bud</span>
+         </div>
+         <p class="stage-hint" id="stageHint">
+            <span class="hint-pointer">Drag to move. Hold Ctrl (or ⌘) and scroll to zoom, or use the buttons.</span>
+            <span class="hint-touch">Swipe sideways to move, pinch to zoom.</span>
+         </p>
+         <div class="tree-tip" id="treeTip" role="tooltip" hidden></div>
+      </div>
+   </section>
 
-   <p class="empty" id="empty" hidden>
-      No stops match <strong id="emptyQuery"></strong>. Try a shorter word, or
-      <button type="button" class="link-btn" id="clearFilters">clear the filters</button>.
-   </p>
+   <section class="branches" id="branches" tabindex="-1" aria-labelledby="branchesTitle">
+      <div class="branches-head">
+         <h2 id="branchesTitle">Every branch, leaf by leaf</h2>
+         <p>The same commands as the tree, as a list. Hover one to watch it ripple, then open it for its story.</p>
+      </div>
+      <div id="lines"></div>
+      <p class="empty" id="empty" hidden>
+         Nothing grows for <strong id="emptyQuery"></strong>. Try a shorter word, or
+         <button type="button" class="link-btn" id="clearFilters">clear the filters</button>.
+      </p>
+   </section>
 
    <footer class="site-footer">
       <p>Built by TriLLiCiT. Command descriptions follow the <a href="https://git-scm.com/docs/git">official Git reference</a>.</p>
-      <p class="footer-keys">Keys: <kbd>/</kbd> search, <kbd>←</kbd> <kbd>→</kbd> previous and next stop, <kbd>Esc</kbd> close.</p>
+      <p class="footer-links">
+         <a href="../../index.html" data-ripple>Home</a>
+         <a href="https://kaleiasmith.com">KaleiaSmith.com</a>
+         <a href="https://github.com/TriLiCiT/Git-Commands">Source on GitHub</a>
+      </p>
+      <p class="footer-keys">Keys: <kbd>/</kbd> search, <kbd>←</kbd> <kbd>→</kbd> previous and next command, <kbd>Esc</kbd> close.</p>
    </footer>
 
-   <!-- Stop details -->
+   <!-- Command details -->
    <dialog class="drawer" id="drawer" aria-labelledby="dName">
       <div class="drawer-band">
-         <span class="roundel" id="dRoundel"></span>
+         <span class="leaf-badge" id="dBadge"></span>
          <span class="drawer-line" id="dLine"></span>
          <span class="drawer-pos" id="dPos"></span>
          <button class="icon-btn" id="dClose" type="button" aria-label="Close">
@@ -108,7 +137,7 @@
          <p class="cmd-desc" id="dDesc"></p>
 
          <section class="story">
-            <h3>Real life</h3>
+            <h3>Real-life use case</h3>
             <p id="dStory"></p>
          </section>
 
@@ -124,12 +153,12 @@
       </div>
       <div class="drawer-foot">
          <button class="btn learn-btn" id="dLearn" type="button" aria-pressed="false">Mark as learned</button>
-         <a class="btn btn-ghost" id="dDocs" href="#" target="_blank" rel="noopener"><span class="wide-only">Official&nbsp;</span>docs</a>
+         <a class="btn btn-ghost" id="dDocs" href="#" target="_blank" rel="noopener"><span><span class="wide-only">Official </span>docs</span></a>
          <div class="drawer-nav">
-            <button class="btn btn-ghost btn-square" id="dPrev" type="button" aria-label="Previous stop" title="Previous stop (←)">
+            <button class="btn btn-ghost btn-square" id="dPrev" type="button" aria-label="Previous command" title="Previous command (←)">
                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
             </button>
-            <button class="btn btn-ghost btn-square" id="dNext" type="button" aria-label="Next stop" title="Next stop (→)">
+            <button class="btn btn-ghost btn-square" id="dNext" type="button" aria-label="Next command" title="Next command (→)">
                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>
             </button>
          </div>
@@ -159,7 +188,7 @@
          <p class="quiz-verdict" id="qVerdict"></p>
          <pre class="term-body quiz-example" id="qExample"></pre>
          <div class="quiz-actions">
-            <button class="btn" id="qOpen" type="button">Open this stop</button>
+            <button class="btn" id="qOpen" type="button">Open this command</button>
             <button class="btn btn-primary" id="qNext" type="button">Next question</button>
          </div>
       </div>
@@ -167,9 +196,11 @@
 
    <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
 
-   <noscript><p class="noscript">This map needs JavaScript to draw the commands.</p></noscript>
+   <noscript><p class="noscript">The tree needs JavaScript to grow.</p></noscript>
 
    <script src="../JS/Git-Commands-Data.js"></script>
+   <script src="../JS/Rain.js"></script>
+   <script src="../JS/Tree.js"></script>
    <script src="../JS/Git-Commands.js"></script>
 </body>
 </html>
