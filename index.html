@@ -3,21 +3,23 @@
 <head>
    <meta charset="UTF-8">
    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Git Commands: every command, charted</title>
-   <meta name="claude:search" content="A space-themed launch page for an interactive Git command reference. A starfield sky, a Git branch-and-merge graph drawn as a clickable constellation, planets for each command category sized by how many commands they hold, and a random command card. Launching the map plays a warp-speed jump. A Git cheat sheet landing page.">
-   <meta name="description" content="Every Git command, charted like a star map: a real-life story, a live example and a quiz for each of 186 commands.">
-   <meta name="theme-color" content="#070B1D">
-   <meta property="og:title" content="Git Commands: every command, charted">
-   <meta property="og:description" content="186 Git commands on 11 lines, each with a real-life story, a live terminal example and a quiz.">
+   <title>Git Commands: every command, grown from one tree</title>
+   <meta name="claude:search" content="A rainy-forest home page for an interactive Git command reference. Rain falls over a dark green forest while a sunflower tree of Git commands slowly turns: the most common commands are seeds at the centre and each command family branches out. Pick a branch, try a random command or jump into the full tree. A Git cheat sheet landing page.">
+   <meta name="description" content="Every Git command, grown from one tree: everyday commands at the heart, branches growing out, and a real-life use case for each of 186 commands.">
+   <meta name="theme-color" content="#0C1E19">
+   <meta property="og:title" content="Git Commands: every command, grown from one tree">
+   <meta property="og:description" content="186 Git commands on one tree, each with a real-life use case, a live terminal example and a quiz.">
    <link rel="icon" href="Git-Commands/Logo/git-logo.png">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/unbounded@5/index.css">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/overpass@5/index.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/fraunces@5/full.css">
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/figtree@5/index.css">
    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/overpass-mono@5/index.css">
+   <link rel="stylesheet" href="Git-Commands/CSS/Theme.css">
    <link rel="stylesheet" href="Git-Commands/CSS/Index.css">
 </head>
 <body>
-   <canvas class="sky" id="sky" aria-hidden="true"></canvas>
-   <div class="nebula" aria-hidden="true"><span></span><span></span><span></span></div>
+   <canvas class="rain" aria-hidden="true"></canvas>
+   <div class="fog" aria-hidden="true"><span></span><span></span><span></span></div>
+   <div class="lightning" aria-hidden="true"></div>
 
    <header class="nav">
       <a class="nav-brand" href="./" aria-label="Git Commands home">
@@ -25,8 +27,8 @@
          <span>Git Commands</span>
       </a>
       <nav class="nav-links" aria-label="Main">
-         <a href="Git-Commands/HTML/Git-Commands.html" data-warp>The map</a>
-         <a href="Git-Commands/HTML/Git-Commands.html#quiz" data-warp>Quiz</a>
+         <a href="Git-Commands/HTML/Git-Commands.html" data-ripple>The tree</a>
+         <a href="Git-Commands/HTML/Git-Commands.html#quiz" data-ripple>Quiz</a>
          <a href="https://github.com/TriLiCiT/Git-Commands">GitHub</a>
          <a class="nav-home" href="https://kaleiasmith.com">KaleiaSmith.com</a>
       </nav>
@@ -34,57 +36,74 @@
 
    <main>
       <section class="hero" aria-labelledby="heroTitle">
-         <h1 id="heroTitle" class="lockup">
-            <span class="lockup-git">Git</span>
-            <span class="lockup-cmd">commands</span>
-         </h1>
-         <p class="tagline">
-            All <strong data-stat="stops">186</strong> of them, charted across <strong data-stat="lines">11</strong> lines.
-            Every command comes with a real-life story, a live terminal example and a quiz to make it stick.
-         </p>
-         <div class="actions">
-            <a class="btn btn-launch" href="Git-Commands/HTML/Git-Commands.html" data-warp>
-               <span>Launch the map</span>
-            </a>
-            <a class="btn" href="Git-Commands/HTML/Git-Commands.html#quiz" data-warp>Take the quiz</a>
-            <a class="btn" href="Git-Commands/HTML/Git-Commands.html" id="surprise" data-warp>Surprise me</a>
+         <div class="hero-copy">
+            <h1 id="heroTitle"><span>Git</span> <span>commands</span></h1>
+            <p class="tagline">
+               All <strong data-stat="stops">186</strong> of them, grown from one tree. The everyday ones are seeds in the sunflower at the heart,
+               and everything else branches out from there. Each command comes with a real-life use case, a live example and a quiz.
+            </p>
+            <div class="actions">
+               <a class="btn btn-primary btn-big" href="Git-Commands/HTML/Git-Commands.html" data-ripple>Explore the tree</a>
+               <a class="btn btn-big" href="Git-Commands/HTML/Git-Commands.html#quiz" data-ripple>Take the quiz</a>
+               <a class="btn btn-big" href="Git-Commands/HTML/Git-Commands.html" id="surprise" data-ripple>Surprise me</a>
+            </div>
          </div>
-
-         <figure class="constellation">
-            <svg id="constellation" viewBox="0 0 710 400" role="group" aria-labelledby="constCaption"></svg>
-            <figcaption id="constCaption">
-               A day in Git, drawn as a constellation: start a repo, branch off, rebase, merge and ship.
-               <span class="hint-pointer">Hover a star to see what it does.</span><span class="hint-touch">Tap a star to open it.</span>
+         <figure class="canopy">
+            <div class="canopy-spin">
+               <svg id="canopy" viewBox="-780 -780 1560 1560" role="img" aria-labelledby="canopyTitle">
+                  <title id="canopyTitle">A small version of the Git command tree: a sunflower of everyday commands with eleven branches growing out of it.</title>
+               </svg>
+            </div>
+            <figcaption>
+               <span class="hint-pointer">Hover a branch to trace it, click anything to jump in.</span>
+               <span class="hint-touch">Tap a branch or a seed to jump in.</span>
             </figcaption>
-            <div class="star-tip" id="starTip" role="tooltip" hidden></div>
+            <div class="canopy-tip" id="canopyTip" role="tooltip" hidden></div>
          </figure>
       </section>
 
-      <section class="band planets-band" aria-labelledby="planetsTitle">
-         <div class="band-head">
-            <h2 id="planetsTitle">Eleven lines to explore</h2>
-            <p>Each planet is a family of commands, sized by how many it holds. Start with the big orange one: that's where everyday Git lives.</p>
-         </div>
-         <ul class="planets" id="planets"></ul>
+      <section class="band" aria-labelledby="growTitle">
+         <h2 id="growTitle">How the tree grows</h2>
+         <ol class="rings">
+            <li>
+               <span class="ring-art ring-seed" aria-hidden="true"></span>
+               <h3><span data-stat="everyday">28</span> everyday seeds</h3>
+               <p>The sunflower at the heart. <code>git status</code> sits dead centre, then add, commit, push and the rest spiral out in order of how often you'll reach for them.</p>
+            </li>
+            <li>
+               <span class="ring-art ring-leaf" aria-hidden="true"></span>
+               <h3><span data-stat="handy">37</span> handy leaves</h3>
+               <p>Part-way along each branch: tools like bisect, worktree and grep that save the day a few times a month.</p>
+            </li>
+            <li>
+               <span class="ring-art ring-bud" aria-hidden="true"></span>
+               <h3><span data-stat="deep">121</span> buds at the tips</h3>
+               <p>Plumbing, protocols and file formats. You may never type them, but now you know exactly where they grow.</p>
+            </li>
+         </ol>
       </section>
 
-      <section class="band signal-band" aria-labelledby="signalTitle">
-         <div class="band-head">
-            <h2 id="signalTitle">A random command to try</h2>
-            <p>A new one every visit. Roll again until something surprises you.</p>
-         </div>
+      <section class="band" aria-labelledby="branchTitle">
+         <h2 id="branchTitle">Pick a branch</h2>
+         <p class="band-lede">Each one opens the tree right where that branch grows.</p>
+         <ul class="leaves" id="leaves"></ul>
+      </section>
+
+      <section class="band" aria-labelledby="signalTitle">
+         <h2 id="signalTitle">A random command to try</h2>
+         <p class="band-lede">A new one every visit. Roll again until something surprises you.</p>
          <article class="signal" id="signal" aria-live="polite">
             <div class="signal-main">
-               <p class="signal-line"><span class="signal-dot" aria-hidden="true"></span><span id="sigLine"></span></p>
+               <p class="signal-line"><span class="leaf-badge" id="sigBadge" aria-hidden="true"></span><span id="sigLine"></span></p>
                <h3 class="signal-cmd" id="sigCmd"></h3>
                <p class="signal-desc" id="sigDesc"></p>
-               <p class="signal-story" id="sigStory"></p>
+               <p class="signal-story"><strong>Real-life use case</strong> <span id="sigStory"></span></p>
             </div>
             <div class="signal-side">
                <pre class="signal-term" id="sigTerm"></pre>
                <div class="signal-actions">
                   <button class="btn" type="button" id="sigRoll">Roll another</button>
-                  <a class="btn btn-solid" href="Git-Commands/HTML/Git-Commands.html" id="sigOpen" data-warp>Open in the map</a>
+                  <a class="btn btn-solid" href="Git-Commands/HTML/Git-Commands.html" id="sigOpen" data-ripple>Open in the tree</a>
                </div>
             </div>
          </article>
@@ -99,9 +118,9 @@
       </p>
    </footer>
 
-   <div class="warp-flash" id="warpFlash" aria-hidden="true"></div>
-
    <script src="Git-Commands/JS/Git-Commands-Data.js"></script>
+   <script src="Git-Commands/JS/Rain.js"></script>
+   <script src="Git-Commands/JS/Tree.js"></script>
    <script src="Git-Commands/JS/Index.js"></script>
 </body>
 </html>
