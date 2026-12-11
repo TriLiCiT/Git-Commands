@@ -1,7 +1,7 @@
 /*
- * Git Commands: the data
+ * Git Commands: the data (the tree reads this too)
  * ----------------------------------------------------------------------
- * Every "line" is a group of commands from the official `git help -a`
+ * Every "line" is a branch of the tree: a group of commands from the official `git help -a`
  * list (plus a few popular extras). Every "stop" is one command.
  *
  *   name     the command, typed after the line's prefix (usually "git")
@@ -15,8 +15,8 @@
  */
 window.GIT_LINES = [
   {
-    id: 'porcelain', code: 'PO', name: 'Main porcelain', color: '#F05033', prefix: 'git',
-    blurb: 'The everyday commands. Most of your Git life happens on this line.',
+    id: 'porcelain', code: 'PO', name: 'Main porcelain', color: '#FFC93C', prefix: 'git',
+    blurb: 'The everyday commands. Most of your Git life happens in this constellation.',
     stops: [
       { name: `add`, desc: `Add file contents to the index`, level: 'everyday',
         story: `You fixed the login bug but also left debug prints in three other files. Stage only the real fix so your commit tells one clean story.`,
@@ -206,7 +206,7 @@ window.GIT_LINES = [
   },
 
   {
-    id: 'anc-manip', code: 'AM', name: 'Ancillary manipulators', color: '#FFB020', prefix: 'git',
+    id: 'anc-manip', code: 'AM', name: 'Ancillary manipulators', color: '#FF8C42', prefix: 'git',
     blurb: 'Settings, remotes, rescue missions and repo housekeeping.',
     stops: [
       { name: `config`, desc: `Get and set repository or global options`, level: 'everyday',
@@ -261,7 +261,7 @@ window.GIT_LINES = [
   },
 
   {
-    id: 'anc-interrog', code: 'AI', name: 'Ancillary interrogators', color: '#F2E14C', prefix: 'git',
+    id: 'anc-interrog', code: 'AI', name: 'Ancillary interrogators', color: '#FF5D73', prefix: 'git',
     blurb: 'Ask the repo questions: who changed this, is it healthy, is it signed?',
     stops: [
       { name: `annotate`, desc: `Annotate file lines with commit information`, level: 'deep',
@@ -336,7 +336,7 @@ window.GIT_LINES = [
   },
 
   {
-    id: 'others', code: 'IO', name: 'Interacting with others', color: '#8EDB5A', prefix: 'git',
+    id: 'others', code: 'IO', name: 'Interacting with others', color: '#F15BB5', prefix: 'git',
     blurb: 'Bridges to email workflows and other version control systems.',
     stops: [
       { name: `archimport`, desc: `Import a GNU Arch repository into Git`, level: 'deep',
@@ -383,7 +383,7 @@ window.GIT_LINES = [
   },
 
   {
-    id: 'll-manip', code: 'LM', name: 'Low-level manipulators', color: '#1FC9A8', prefix: 'git',
+    id: 'll-manip', code: 'LM', name: 'Low-level manipulators', color: '#B388EB', prefix: 'git',
     blurb: 'Plumbing that writes objects, indexes and refs: the parts porcelain is built from.',
     stops: [
       { name: `apply`, desc: `Apply a patch to files and/or to the index`, level: 'handy',
@@ -470,7 +470,7 @@ window.GIT_LINES = [
   },
 
   {
-    id: 'll-interrog', code: 'LI', name: 'Low-level interrogators', color: '#3CC8F0', prefix: 'git',
+    id: 'll-interrog', code: 'LI', name: 'Low-level interrogators', color: '#4CC9F0', prefix: 'git',
     blurb: 'Plumbing that reads the repo and gives script-stable answers.',
     stops: [
       { name: `cat-file`, desc: `Provide contents or details of repository objects`, level: 'handy',
@@ -577,7 +577,7 @@ window.GIT_LINES = [
   },
 
   {
-    id: 'syncing', code: 'SY', name: 'Syncing repositories', color: '#4F7BFF', prefix: 'git',
+    id: 'syncing', code: 'SY', name: 'Syncing repositories', color: '#2EC4B6', prefix: 'git',
     blurb: 'The client and server halves of clone, fetch and push.',
     stops: [
       { name: `daemon`, desc: `A really simple server for Git repositories`, level: 'deep',
@@ -628,7 +628,7 @@ window.GIT_LINES = [
   },
 
   {
-    id: 'helpers', code: 'IH', name: 'Internal helpers', color: '#9B6BFF', prefix: 'git',
+    id: 'helpers', code: 'IH', name: 'Internal helpers', color: '#3DDC97', prefix: 'git',
     blurb: 'Small tools Git uses internally, plus a few that shine in hooks and scripts.',
     stops: [
       { name: `check-attr`, desc: `Display gitattributes information`, level: 'deep',
@@ -711,7 +711,7 @@ window.GIT_LINES = [
   },
 
   {
-    id: 'interfaces', code: 'UI', name: 'Repository, command and file interfaces', short: 'Interfaces', color: '#E255D0', prefix: 'git help',
+    id: 'interfaces', code: 'UI', name: 'Repository, command and file interfaces', short: 'Interfaces', color: '#B5E853', prefix: 'git help',
     blurb: 'Guides to the files and conventions you work with by hand. Open any of them with git help <name>.',
     docsPrefix: 'https://git-scm.com/docs/git',
     stops: [
@@ -751,7 +751,7 @@ window.GIT_LINES = [
   },
 
   {
-    id: 'formats', code: 'DF', name: 'File formats and protocols', color: '#FF6B9A', prefix: 'git help',
+    id: 'formats', code: 'DF', name: 'File formats and protocols', color: '#D9A56B', prefix: 'git help',
     blurb: 'Specs for tool builders: how Git stores data on disk and talks over the wire.',
     docsPrefix: 'https://git-scm.com/docs/git',
     stops: [
@@ -803,7 +803,7 @@ window.GIT_LINES = [
   },
 
   {
-    id: 'external', code: 'EX', name: 'External extras', color: '#C8996B', prefix: 'git',
+    id: 'external', code: 'EX', name: 'External extras', color: '#A8DADC', prefix: 'git',
     blurb: 'Popular add-ons, many of them bundled with Git for Windows.',
     stops: [
       { name: `askpass`, desc: `Graphical password prompt (Git for Windows)`, level: 'deep', docs: 'https://gitforwindows.org/',

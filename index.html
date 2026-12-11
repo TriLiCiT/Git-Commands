@@ -1,107 +1,237 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-   <meta charset="UTF-8">
-   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-   <title>Git Commands: every command, charted</title>
-   <meta name="claude:search" content="A space-themed launch page for an interactive Git command reference. A starfield sky, a Git branch-and-merge graph drawn as a clickable constellation, planets for each command category sized by how many commands they hold, and a random command card. Launching the map plays a warp-speed jump. A Git cheat sheet landing page.">
-   <meta name="description" content="Every Git command, charted like a star map: a real-life story, a live example and a quiz for each of 186 commands.">
-   <meta name="theme-color" content="#070B1D">
-   <meta property="og:title" content="Git Commands: every command, charted">
-   <meta property="og:description" content="186 Git commands on 11 lines, each with a real-life story, a live terminal example and a quiz.">
-   <link rel="icon" href="Git-Commands/Logo/git-logo.png">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/unbounded@5/index.css">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/overpass@5/index.css">
-   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/overpass-mono@5/index.css">
-   <link rel="stylesheet" href="Git-Commands/CSS/Index.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Command Galaxy</title>
+<meta name="claude:search" content="Command Galaxy is an interactive guide to Linux, Arch, WSL and Git terminal commands. Every command is split into colour-coded parts (command, subcommand, option, value, argument, operator) with an explanation for each, and every command hangs as a glowing bloom on the vines of a zoomable jungle map, where its options sprout around it. It looks like a glowing night jungle with neon orange, yellow, green and teal blooms, plus quizzes, a decoder you can type into, a command palette and a field guide; think cheat sheet, man page explorer or command line tutorial.">
+<meta name="description" content="Learn terminal and Git commands by colour: every part of a command is colour-coded and explained, on a glowing jungle map with quizzes.">
+<meta name="theme-color" content="#020806">
+<meta name="color-scheme" content="dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23020806'/%3E%3Ccircle cx='32' cy='32' r='9' fill='%23FF7A1A'/%3E%3Ccircle cx='32' cy='32' r='19' fill='none' stroke='%23FACC15' stroke-width='2.5'/%3E%3Ccircle cx='49' cy='22' r='4' fill='%232FD27A'/%3E%3Ccircle cx='17' cy='44' r='3' fill='%2319E3D0'/%3E%3C/svg%3E">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/jetbrains-mono.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/app.css">
 </head>
 <body>
-   <canvas class="sky" id="sky" aria-hidden="true"></canvas>
-   <div class="nebula" aria-hidden="true"><span></span><span></span><span></span></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+<svg class="jungle-frame" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="none">
+   <defs>
+      <g id="jleaf"><path d="M0 0C30-38 110-56 200-38C252-28 292-10 330 0C292 10 252 28 200 38C110 56 30 38 0 0Z"/><path class="rib" d="M8 0H316M90 0l40-22M90 0l40 22M170 0l40-24M170 0l40 24M245 0l30-16M245 0l30 16"/></g>
+   </defs>
+   <g class="fr fr1"><use href="#jleaf" class="jl r-green" transform="translate(-70 70) rotate(22) scale(.9 .8)"/><use href="#jleaf" class="jl r-teal" transform="translate(-90 520) rotate(-14) scale(.75 .7)"/><use href="#jleaf" class="jl r-lime" transform="translate(-60 930) rotate(-38) scale(.85 .8)"/></g>
+   <g class="fr fr2"><use href="#jleaf" class="jl r-teal" transform="translate(1670 120) rotate(160) scale(.85 .8)"/><use href="#jleaf" class="jl r-green" transform="translate(1690 600) rotate(194) scale(.75 .7)"/><use href="#jleaf" class="jl r-lime" transform="translate(1660 960) rotate(214) scale(.9 .8)"/></g>
+</svg>
+<a class="skip" href="#guide">Skip to the field guide</a>
 
-   <header class="nav">
-      <a class="nav-brand" href="./" aria-label="Git Commands home">
-         <img src="Git-Commands/Logo/git-logo.png" alt="" width="64" height="44">
-         <span>Git Commands</span>
-      </a>
-      <nav class="nav-links" aria-label="Main">
-         <a href="Git-Commands/HTML/Git-Commands.html" data-warp>The map</a>
-         <a href="Git-Commands/HTML/Git-Commands.html#quiz" data-warp>Quiz</a>
-         <a href="https://github.com/TriLiCiT/Git-Commands">GitHub</a>
-         <a class="nav-home" href="https://kaleiasmith.com">KaleiaSmith.com</a>
-      </nav>
-   </header>
+<header class="top" id="top">
+   <a class="brand" href="#start" aria-label="Command Galaxy, back to the top">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="6" class="b-core"/><circle cx="20" cy="20" r="13" class="b-orbit"/><circle cx="31.3" cy="13.5" r="3" class="b-p1"/><circle cx="9.5" cy="27.5" r="2.2" class="b-p2"/></svg>
+      <span>Command Galaxy</span>
+   </a>
+   <nav class="top-nav" aria-label="Sections">
+      <a href="#decode">Decoder</a>
+      <a href="#map">Jungle map</a>
+      <a href="#guide">Field guide</a>
+      <button type="button" class="nav-play" data-play="decode">Play</button>
+   </nav>
+   <button type="button" class="top-search" id="topSearch" aria-label="Search the guide (press /)">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <span>Search</span><kbd>/</kbd>
+   </button>
+   <div class="learned-meter" title="Commands you've marked as learned">
+      <svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="15" class="lm-track"/><circle cx="18" cy="18" r="15" class="lm-fill" id="lmFill" pathLength="100"/></svg>
+      <span><b id="lmCount">0</b> learned</span>
+   </div>
+</header>
 
-   <main>
-      <section class="hero" aria-labelledby="heroTitle">
-         <h1 id="heroTitle" class="lockup">
-            <span class="lockup-git">Git</span>
-            <span class="lockup-cmd">commands</span>
-         </h1>
-         <p class="tagline">
-            All <strong data-stat="stops">186</strong> of them, charted across <strong data-stat="lines">11</strong> lines.
-            Every command comes with a real-life story, a live terminal example and a quiz to make it stick.
-         </p>
-         <div class="actions">
-            <a class="btn btn-launch" href="Git-Commands/HTML/Git-Commands.html" data-warp>
-               <span>Launch the map</span>
+<main id="start">
+   <!-- 1. the decoder: the colour-matching system, live -->
+   <section class="hero band" id="decode" aria-labelledby="heroTitle">
+      <div class="hero-head">
+         <h1 id="heroTitle">Every command, glowing in the dark</h1>
+         <p>Every command line grows from the same few parts. Command Galaxy gives each part its own glow, so you can see at a glance what runs, what it acts on and what changes its behaviour. Type a command, or pick one from Examples, then tap or hover over any coloured part.</p>
+         <!-- the glowing jungle build of the app (Terminal-Options, branch nature) -->
+         <p class="get-app">
+            <a class="btn app-btn" href="https://github.com/TriLiCiT/Terminal-Options/releases/download/app-nature/Command-Galaxy-nature.apk">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7v6.5M9.2 10.8 12 13.6l2.8-2.8M10.5 18.3h3"/></svg>
+               Get the Android app
             </a>
-            <a class="btn" href="Git-Commands/HTML/Git-Commands.html#quiz" data-warp>Take the quiz</a>
-            <a class="btn" href="Git-Commands/HTML/Git-Commands.html" id="surprise" data-warp>Surprise me</a>
-         </div>
+            <span>Works offline and saves your progress. Android 8 or newer.</span>
+         </p>
+      </div>
 
-         <figure class="constellation">
-            <svg id="constellation" viewBox="0 0 710 400" role="group" aria-labelledby="constCaption"></svg>
-            <figcaption id="constCaption">
-               A day in Git, drawn as a constellation: start a repo, branch off, rebase, merge and ship.
-               <span class="hint-pointer">Hover a star to see what it does.</span><span class="hint-touch">Tap a star to open it.</span>
-            </figcaption>
-            <div class="star-tip" id="starTip" role="tooltip" hidden></div>
-         </figure>
-      </section>
-
-      <section class="band planets-band" aria-labelledby="planetsTitle">
-         <div class="band-head">
-            <h2 id="planetsTitle">Eleven lines to explore</h2>
-            <p>Each planet is a family of commands, sized by how many it holds. Start with the big orange one: that's where everyday Git lives.</p>
-         </div>
-         <ul class="planets" id="planets"></ul>
-      </section>
-
-      <section class="band signal-band" aria-labelledby="signalTitle">
-         <div class="band-head">
-            <h2 id="signalTitle">A random command to try</h2>
-            <p>A new one every visit. Roll again until something surprises you.</p>
-         </div>
-         <article class="signal" id="signal" aria-live="polite">
-            <div class="signal-main">
-               <p class="signal-line"><span class="signal-dot" aria-hidden="true"></span><span id="sigLine"></span></p>
-               <h3 class="signal-cmd" id="sigCmd"></h3>
-               <p class="signal-desc" id="sigDesc"></p>
-               <p class="signal-story" id="sigStory"></p>
+      <div class="decoder" id="decoder">
+         <div class="decoder-bar">
+            <span class="lamps" aria-hidden="true"><i></i><i></i><i></i></span>
+            <label for="decoderInput">Decoder</label>
+            <span class="decoder-note" id="decoderNote">Parts found: 0</span>
+            <div class="drop" id="exPop">
+               <button type="button" class="drop-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="exMenu">
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18"/></svg>
+                  <span>Examples</span>
+                  <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+               </button>
+               <div class="drop-menu menu-list ex-menu" id="exMenu" role="menu" aria-label="Example commands" hidden></div>
             </div>
-            <div class="signal-side">
-               <pre class="signal-term" id="sigTerm"></pre>
-               <div class="signal-actions">
-                  <button class="btn" type="button" id="sigRoll">Roll another</button>
-                  <a class="btn btn-solid" href="Git-Commands/HTML/Git-Commands.html" id="sigOpen" data-warp>Open in the map</a>
-               </div>
+         </div>
+         <div class="decoder-field">
+            <span class="decoder-prompt" aria-hidden="true">$</span>
+            <input id="decoderInput" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" value="sudo pacman -S --needed git base-devel">
+            <button type="button" class="decoder-clear" id="decoderClear" aria-label="Clear the decoder">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>
+            </button>
+         </div>
+         <div class="decoder-out" id="decoderOut" aria-live="polite"></div>
+      </div>
+
+      <aside class="keyflower" aria-labelledby="kfTitle">
+         <h2 id="kfTitle">The colour key</h2>
+         <p class="kf-help">Seven colours, seven jobs. Hover or tap a petal to light up that part of the command; click it to keep it lit.</p>
+         <div class="kf-bloom">
+            <ul class="roles" id="roles" aria-label="The colour key"></ul>
+            <div class="kf-read" id="kfRead" aria-live="polite"></div>
+         </div>
+      </aside>
+   </section>
+
+   <!-- 2. the star map -->
+   <section class="map-sec" id="map" aria-labelledby="mapTitle">
+      <div class="band sec-head">
+         <h2 id="mapTitle">The jungle map</h2>
+         <p>Two canopy vines: the Terminal on top, Git below. Every family of commands hangs down as a vine, and each command glows on it as a bloom: everyday commands near the top and brightest, deep ones down at the tips. Zoom in and tiny green buds appear: those are a command's options. Tap or click a bloom and its options sprout around it.</p>
+      </div>
+      <div class="map-wrap" id="mapWrap">
+         <svg id="galaxy" aria-label="Star map of terminal and Git commands. Use the guide below for a keyboard friendly list." role="img"></svg>
+         <div class="map-tools">
+            <div class="map-find">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+               <input id="mapFind" type="search" placeholder="Find a command, e.g. rebase or -r" aria-label="Find a command on the map" autocomplete="off" spellcheck="false">
             </div>
-         </article>
-      </section>
-   </main>
+            <div class="map-btns" role="group" aria-label="Map view">
+               <button type="button" data-fly="all">Both<span class="wide"> vines</span></button>
+               <button type="button" data-fly="sh" class="fly-sh">Terminal</button>
+               <button type="button" data-fly="git" class="fly-git">Git</button>
+            </div>
+            <div class="map-zoom" role="group" aria-label="Zoom">
+               <button type="button" data-zoom="in" aria-label="Zoom in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+               <button type="button" data-zoom="out" aria-label="Zoom out"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+            </div>
+         </div>
+         <p class="map-hint" id="mapHint" hidden>Hold Ctrl (or ⌘) and scroll to zoom. Drag to move around.</p>
+         <div class="map-legend" aria-hidden="true">
+            <span><i class="lg-star r-prog"></i>Command</span>
+            <span><i class="lg-star r-sub"></i>Git subcommand</span>
+            <span><i class="lg-star r-op"></i>Operator</span>
+            <span><i class="lg-star r-arg"></i>Git guide</span>
+            <span><i class="lg-moon"></i>Options sprout</span>
+         </div>
+         <aside class="hud" id="hud" hidden aria-live="polite"></aside>
+      </div>
+   </section>
 
-   <footer class="footer">
-      <p>Built by TriLLiCiT. Descriptions follow the <a href="https://git-scm.com/docs/git">official Git reference</a>.</p>
-      <p class="footer-links">
-         <a href="https://kaleiasmith.com">KaleiaSmith.com</a>
-         <a href="https://github.com/TriLiCiT/Git-Commands">Source on GitHub</a>
-      </p>
-   </footer>
+   <!-- 3. the guide -->
+   <section class="guide band" id="guide" aria-labelledby="guideTitle">
+      <div class="sec-head">
+         <h2 id="guideTitle">The field guide</h2>
+         <p>Every command with an in-depth explanation, a real-life use, a colour-decoded example and every option explained. Mark commands as learned to light up their blooms on the map.</p>
+      </div>
+      <div class="guide-bar">
+         <div class="tabs" role="tablist" aria-label="Galaxy">
+            <button type="button" role="tab" id="tab-sh" aria-selected="true" data-tab="sh" class="r-prog">Terminal <span id="countSh"></span></button>
+            <button type="button" role="tab" id="tab-git" aria-selected="false" data-tab="git" class="r-sub">Git <span id="countGit"></span></button>
+         </div>
+         <div class="guide-find">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+            <input id="guideFind" type="search" placeholder="Search commands, options or what you want to do" aria-label="Search the guide" autocomplete="off" spellcheck="false">
+         </div>
+         <div class="drop" id="showPop">
+            <button type="button" class="drop-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="showMenu">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>
+               <span id="showLabel">Show all</span>
+               <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <div class="drop-menu menu-list show-menu" id="showMenu" role="menu" aria-label="Show" hidden>
+               <button type="button" role="menuitemradio" class="drop-item" data-level="all" data-short="Show all" aria-checked="true" style="--i:0"><i class="dot lv-all"></i><b>All commands</b><span>Everything in this jungle</span></button>
+               <button type="button" role="menuitemradio" class="drop-item" data-level="everyday" aria-checked="false" style="--i:1"><i class="dot lv-everyday"></i><b>Everyday</b><span>The ones you'll type most days</span></button>
+               <button type="button" role="menuitemradio" class="drop-item" data-level="handy" aria-checked="false" style="--i:2"><i class="dot lv-handy"></i><b>Handy</b><span>Useful every so often</span></button>
+               <button type="button" role="menuitemradio" class="drop-item" data-level="deep" aria-checked="false" style="--i:3"><i class="dot lv-deep"></i><b>Deep jungle</b><span>Rare, but powerful when you need it</span></button>
+               <button type="button" role="menuitemradio" class="drop-item" data-level="todo" data-short="Not learned" aria-checked="false" style="--i:4"><i class="dot lv-todo"></i><b>Not learned yet</b><span>Hides what you've marked as learned</span></button>
+            </div>
+         </div>
+         <div class="drop" id="famPop">
+            <button type="button" class="drop-btn" aria-haspopup="true" aria-expanded="false" aria-controls="famMenu">
+               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4c5 0 8 3 8 8v8M12 12c0-4 3-7 8-7"/><circle cx="12" cy="20" r="1.4"/></svg>
+               <span>Families</span>
+               <svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>
+            </button>
+            <nav class="drop-menu menu-list fam-menu" id="famMenu" aria-label="Jump to a family" hidden></nav>
+         </div>
+      </div>
+      <div id="guideList" role="tabpanel" aria-labelledby="tab-sh"></div>
+      <p class="empty" id="guideEmpty" hidden>No commands match that search. Try a shorter word, an option like -r, or switch galaxy.</p>
+   </section>
+</main>
 
-   <div class="warp-flash" id="warpFlash" aria-hidden="true"></div>
+<footer class="foot band">
+   <p>Built by TriLLiCiT. Terminal pages follow the Arch Linux manual pages; Git pages follow the official Git documentation.</p>
+   <p><a href="https://man.archlinux.org/">Arch manual pages</a> <a href="https://git-scm.com/docs">Git documentation</a> <a href="https://learn.microsoft.com/windows/wsl/">WSL documentation</a></p>
+</footer>
 
-   <script src="Git-Commands/JS/Git-Commands-Data.js"></script>
-   <script src="Git-Commands/JS/Index.js"></script>
+<!-- the seed: a radial quick menu -->
+<div class="seed" id="seed">
+   <div class="seed-menu" id="seedMenu" role="menu" aria-label="Quick menu">
+      <button type="button" role="menuitem" data-act="random" style="--i:0;--o:0;--c:var(--prog)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h3.5l9 10H20M4 17h3.5l2.6-2.9M13.9 9.9 16.5 7H20M17.5 4.5 20 7l-2.5 2.5M17.5 14.5 20 17l-2.5 2.5"/></svg><span>Surprise me</span></button>
+      <button type="button" role="menuitem" data-act="search" style="--i:1;--o:1;--c:var(--val)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg><span>Search</span></button>
+      <button type="button" role="menuitem" data-play="decode" style="--i:2;--o:0;--c:var(--sub)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5L8 5.5Z"/></svg><span>Play a game</span></button>
+      <button type="button" role="menuitem" data-act="tree-sh" style="--i:3;--o:1;--c:var(--prog)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7l5 5-5 5M12 17h7"/></svg><span>Terminal vine</span></button>
+      <button type="button" role="menuitem" data-act="tree-git" style="--i:4;--o:0;--c:var(--flag)"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="6" r="2"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="9" r="2"/><path d="M7 8v8M17 11c0 4-6 3-9.5 5.5"/></svg><span>Git vine</span></button>
+      <button type="button" role="menuitem" data-act="weather" style="--i:5;--o:1;--c:var(--arg)" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="7" cy="8" r="2"/><circle cx="16" cy="6" r="1.4"/><circle cx="14" cy="14" r="2.6"/><circle cx="6.5" cy="17" r="1.2"/><circle cx="19" cy="18" r="1.4"/></svg><span>Spores: on</span></button>
+   </div>
+   <button type="button" class="seed-btn fx-big" id="seedBtn" aria-expanded="false" aria-controls="seedMenu" aria-label="Quick menu">
+      <svg viewBox="0 0 48 48" aria-hidden="true"><path class="sb-stem" d="M24 38V22"/><path class="sb-l" d="M24 27c-7 0-11-4-11-11 6.5 0 11 4 11 11Z"/><path class="sb-r" d="M24 24c0-7 4-11 11-11 0 6.5-4 11-11 11Z"/></svg>
+   </button>
+</div>
+
+<!-- search everything -->
+<dialog class="palette" id="palette" aria-label="Search every command and option">
+   <div class="pal-field">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+      <input id="palInput" type="search" role="combobox" aria-expanded="true" aria-controls="palList" aria-autocomplete="list" autocomplete="off" spellcheck="false" placeholder="Search commands, options, or what you want to do">
+      <kbd>Esc</kbd>
+   </div>
+   <ul class="pal-list" id="palList" role="listbox" aria-label="Results"></ul>
+   <p class="pal-foot"><span><kbd>↑</kbd><kbd>↓</kbd> move</span><span><kbd>Enter</kbd> open</span><span><kbd>/</kbd> or <kbd>Ctrl K</kbd> opens this anywhere</span></p>
+</dialog>
+
+<!-- the command drawer (non-modal, so the map stays usable) -->
+<dialog class="drawer" id="drawer" aria-labelledby="dTitle"></dialog>
+
+<!-- games -->
+<dialog class="play" id="play" aria-labelledby="playTitle">
+   <div class="play-head">
+      <h2 id="playTitle">Play</h2>
+      <div class="tabs" role="tablist" aria-label="Game">
+         <button type="button" role="tab" data-game="decode" aria-selected="true">Decode it</button>
+         <button type="button" role="tab" data-game="which" aria-selected="false">Which command?</button>
+      </div>
+      <p class="play-score"><span>Score <b id="pScore">0</b></span><span>Streak <b id="pStreak">0</b></span><span>Best <b id="pBest">0</b></span></p>
+      <button type="button" class="icon-btn" id="playClose" aria-label="Close the game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+   </div>
+   <div class="play-body" id="playBody"></div>
+</dialog>
+
+<script src="js/shell-data.js"></script>
+<script src="js/shell-about.js"></script>
+<script src="js/shell-options-deep.js"></script>
+<script src="js/git-data.js"></script>
+<script src="js/git-about.js"></script>
+<script src="js/git-options.js"></script>
+<script src="js/git-options-deep.js"></script>
+<script src="js/anatomy.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/galaxy.js"></script>
+<script src="js/app.js"></script>
 </body>
 </html>
